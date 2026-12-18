@@ -26,8 +26,13 @@
     if (error) {
       status.textContent = 'Erreur : ' + error.message;
     } else {
-      status.textContent =
-        'Connexion réussie ! Événements : ' + data.length;
+     status.textContent = 'Supabase : ' + data.length + ' événement(s)';
+
+data.forEach(event => {
+  const item = document.createElement('li');
+  item.textContent = event.title + ' — ' + event.city;
+  list.appendChild(item);
+});
 
       data.forEach(event => {
         const item = document.createElement('li');

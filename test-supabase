@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test EVENTIAFRICA</title>
+</head>
+<body>
+  <h1>EVENTIAFRICA</h1>
+  <h2>Test de connexion Supabase</h2>
+  <p id="status">Connexion en cours...</p>
+  <ul id="events"></ul>
+
+  <script type="module">
+    import { supabase } from './lib/supabase.js';
+
+    const status = document.getElementById('status');
+    const list = document.getElementById('events');
+
+    const { data, error } = await supabase
+      .from('events')
+      .select('id, title, city, event_date')
+      .eq('status', 'published')
+      .limit(5);
+
+    if (error) {
+      status.textContent = 'Erreur : ' + error.message;
+    } else {
+      status.textContent =
+        'Connexion réussie ! Événements : ' + data.length;
+
+      data.forEach(event => {
+        const item = document.createElement('li');
+        item.textContent = event.title + ' - ' + event.city;
+        list.appendChild(item);
+      });
+    }
+  </script>
+</body>
+</html>

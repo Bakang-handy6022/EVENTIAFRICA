@@ -40,5 +40,5 @@ function createTicket(){let n=document.getElementById('buyer').value.trim(),e=do
 function filterEvents(){let q=document.getElementById('search').value.toLowerCase().trim(),cards=[...document.querySelectorAll('#eventCards .card')],count=0;cards.forEach(c=>{let ok=c.dataset.search.includes(q)||c.innerText.toLowerCase().includes(q);c.style.display=ok?'':'none';if(ok)count++});document.getElementById('noResults').classList.toggle('hidden',count>0)}
 </script>
   <script src="events2.js"></script>
-  <script src="organizer3.js"></script>
+  <script src="organizer4.js"></script>
 </body></html>

@@ -4,812 +4,239 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self' https://kezskzsnukjecsaormil.supabase.co; media-src 'self' blob:; base-uri 'self'; form-action 'self'">
-
 <title>EVENTIAFRICA — Découvrez. Réservez. Vivez.</title>
-
 <style>
-:root{
---bg:#080711;
---panel:#141222;
---panel2:#1c1830;
---purple:#923cff;
---purple2:#641cc5;
---gold:#f5bd48;
---muted:#aaa5ba;
---white:#fff;
-}
-
+:root{--bg:#080711;--panel:#141222;--panel2:#1c1830;--purple:#923cff;--purple2:#641cc5;--gold:#f5bd48;--muted:#aaa5ba;--white:#fff}
 *{box-sizing:border-box}
-
 html{scroll-behavior:smooth}
-
-body{
-margin:0;
-background:var(--bg);
-color:var(--white);
-font:15px/1.6 Inter,system-ui,Arial,sans-serif;
-}
-
+body{margin:0;background:var(--bg);color:var(--white);font:15px/1.6 Inter,system-ui,Arial,sans-serif}
 a{color:inherit;text-decoration:none}
 button,input,select{font:inherit}
 button{cursor:pointer;border:0}
-
 .wrap{max-width:1200px;margin:auto;padding:0 22px}
 
 /* NAVIGATION */
-
-.top{
-position:sticky;
-top:0;
-z-index:20;
-background:#090713ed;
-backdrop-filter:blur(18px);
-border-bottom:1px solid #282238;
-}
-
-.nav{
-height:76px;
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:20px;
-}
-
-.logo{
-font-size:24px;
-font-weight:950;
-letter-spacing:-1px;
-}
-
+.top{position:sticky;top:0;z-index:20;background:rgba(8,7,17,.96);backdrop-filter:blur(18px);border-bottom:1px solid #242033}
+.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:22px;font-weight:950;letter-spacing:-1px}
 .logo span{color:#a65bff}
+.navlinks{display:flex;gap:28px;color:#c9c4d5;font-size:13px}
+.navlinks a:hover{color:#f044a4}
+.nav button,.primary{background:linear-gradient(110deg,#a52cff,#f02d83);color:white;padding:12px 20px;border-radius:30px;font-weight:800;box-shadow:0 5px 25px #852fff35}
 
-.navlinks{
-display:flex;
-gap:30px;
-color:#c9c4d5;
-font-size:14px;
-}
-
-.navlinks a:hover{color:var(--gold)}
-
-.nav button,.primary{
-background:linear-gradient(110deg,#a04bff,#7026d7);
-color:white;
-padding:13px 19px;
-border-radius:12px;
-font-weight:800;
-box-shadow:0 5px 25px #852fff35;
-}
-
-/* HERO */
-
-.hero{padding:32px 0 25px}
-
-.heroBox{
-min-height:460px;
-padding:55px;
-border-radius:28px;
-border:1px solid #58338a;
-background:
-linear-gradient(90deg,#100a20 0%,#130b25eF 38%,#140d22a0 70%,#140d2250),
-url('https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1800&q=85') center/cover;
-display:flex;
-flex-direction:column;
-justify-content:center;
-overflow:hidden;
-}
-
-.eyebrow{
-color:#c69aff;
-font-size:12px;
-font-weight:900;
-letter-spacing:3px;
-}
-
-.hero h1{
-font-size:clamp(38px,6vw,70px);
-line-height:1.05;
-letter-spacing:-2px;
-max-width:720px;
-margin:20px 0 12px;
-}
-
-.hero h1 em{
-font-style:normal;
-color:var(--gold);
-}
-
-.hero p{
-color:#ddd6e9;
-font-size:16px;
-max-width:540px;
-}
-
-.heroButtons{
-display:flex;
-gap:12px;
-margin-top:15px;
-flex-wrap:wrap;
-}
-
-.secondary{
-background:#ffffff15;
-border:1px solid #ffffff40;
-padding:13px 19px;
-border-radius:12px;
-color:white;
-font-weight:800;
-}
-
-/* SEARCH */
-
-.searchBox{
-background:#fff;
-border-radius:16px;
-padding:8px;
-display:flex;
-gap:8px;
-max-width:680px;
-margin-top:30px;
-}
-
-.searchBox input{
-flex:1;
-min-width:0;
-border:0;
-outline:0;
-padding:12px;
-color:#171326;
-background:transparent;
-}
-
-.searchBox button{
-background:var(--purple);
-color:white;
-padding:12px 22px;
-border-radius:11px;
-font-weight:800;
-}
-
-/* TRUST */
-
-.trust{
-display:flex;
-gap:30px;
-flex-wrap:wrap;
-padding:20px 5px;
-color:var(--muted);
-font-size:13px;
-}
-
-.trust strong{color:white}
+/* INTERNATIONAL HERO */
+.hero{padding:0 0 20px}
+.heroBox{min-height:410px;padding:48px;border-radius:0;border:0;background:linear-gradient(90deg,rgba(8,7,17,.95) 0%,rgba(8,7,17,.78) 48%,rgba(8,7,17,.22) 100%),url('https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1800&q=85') center/cover;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.eyebrow{color:#f044a4;font-size:11px;font-weight:900;letter-spacing:1.5px}
+.hero h1{font-size:clamp(38px,6vw,66px);line-height:1.06;letter-spacing:-2px;max-width:720px;margin:17px 0 12px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#a33cff,#f13b92);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#ddd6e9;font-size:15px;max-width:520px}
+.heroButtons{display:none}
+.searchBox{background:rgba(255,255,255,.97);border-radius:40px;padding:7px;display:flex;gap:8px;max-width:690px;margin-top:26px}
+.searchBox input{flex:1;min-width:0;border:0;outline:0;padding:13px 17px;color:#171326;background:transparent;font-size:13px}
+.searchBox button{background:linear-gradient(110deg,#a52cff,#f02d83);color:white;padding:12px 23px;border-radius:30px;font-weight:800}
+.trust{display:flex;gap:24px;flex-wrap:wrap;padding:15px 5px 22px;color:var(--muted);font-size:12px}
+.trust strong{color:#ded8e9}
 
 /* SECTIONS */
-
-.section{padding:32px 0}
-
-.sectionHead{
-display:flex;
-justify-content:space-between;
-align-items:end;
-gap:15px;
-margin-bottom:22px;
-}
-
-.sectionHead h2{
-font-size:25px;
-margin:0;
-letter-spacing:-.5px;
-}
-
+.section{padding:30px 0}
+.sectionHead{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:22px}
+.sectionHead h2{font-size:25px;margin:0;letter-spacing:-.5px}
 .muted{color:var(--muted)}
-
 .sectionHead .muted{font-size:13px}
 
 /* CATEGORIES */
-
-.cats{
-display:grid;
-grid-template-columns:repeat(6,1fr);
-gap:13px;
-}
-
-.cat{
-background:linear-gradient(145deg,#1d1930,#12101e);
-border:1px solid #302744;
-padding:20px 8px;
-border-radius:17px;
-text-align:center;
-transition:.2s;
-}
-
-.cat:hover{
-transform:translateY(-4px);
-border-color:var(--purple);
-}
-
-.cat b{
-display:block;
-font-size:29px;
-margin-bottom:7px;
-}
-
-.cat span{
-font-size:12px;
-color:#ded8e9;
-}
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:13px}
+.cat{background:linear-gradient(145deg,#1d1930,#12101e);border:1px solid #302744;padding:20px 8px;border-radius:17px;text-align:center;transition:.2s;cursor:pointer}
+.cat:hover{transform:translateY(-4px);border-color:var(--purple)}
+.cat b{display:block;font-size:29px;margin-bottom:7px}
+.cat span{font-size:12px;color:#ded8e9}
 
 /* EVENT CARDS */
-
-.cards{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:19px;
-}
-
-.card{
-background:var(--panel);
-border:1px solid #302942;
-border-radius:19px;
-overflow:hidden;
-transition:.25s;
-}
-
-.card:hover{
-transform:translateY(-5px);
-border-color:#8243c7;
-box-shadow:0 15px 40px #0005;
-}
-
-.poster{
-height:205px;
-background:linear-gradient(135deg,#492078,#17152a);
-display:flex;
-align-items:end;
-padding:17px;
-font-size:21px;
-font-weight:950;
-background-position:center;
-background-size:cover;
-}
-
-.poster.one{
-background-image:linear-gradient(180deg,#0000,#090914),url('https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=900&q=80');
-}
-
-.poster.two{
-background-image:linear-gradient(180deg,#0000,#090914),url('https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=900&q=80');
-}
-
-.poster.three{
-background-image:linear-gradient(180deg,#0000,#090914),url('https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=900&q=80');
-}
-
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:19px}
+.card{background:var(--panel);border:1px solid #302942;border-radius:19px;overflow:hidden;transition:.25s}
+.card:hover{transform:translateY(-5px);border-color:#8243c7;box-shadow:0 15px 40px #0005}
+.poster{height:205px;background:linear-gradient(135deg,#492078,#17152a);display:flex;align-items:end;padding:17px;font-size:21px;font-weight:950;background-position:center;background-size:cover}
+.poster.one{background-image:linear-gradient(180deg,#0000,#090914),url('https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=900&q=80')}
+.poster.two{background-image:linear-gradient(180deg,#0000,#090914),url('https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=900&q=80')}
+.poster.three{background-image:linear-gradient(180deg,#0000,#090914),url('https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=900&q=80')}
 .cardBody{padding:18px}
-
-.cardBody h3{
-font-size:19px;
-margin:10px 0 7px;
-}
-
-.tag{
-display:inline-block;
-background:#382052;
-color:#d9b5ff;
-padding:5px 10px;
-border-radius:20px;
-font-size:10px;
-font-weight:900;
-}
-
-.meta{
-font-size:12px;
-color:var(--muted);
-margin:5px 0;
-}
-
-.price{
-color:var(--gold);
-font-weight:900;
-font-size:15px;
-margin:14px 0;
-}
-
-.cardBody button{
-width:100%;
-padding:12px;
-border-radius:11px;
-background:#382052;
-color:white;
-font-weight:800;
-}
-
+.cardBody h3{font-size:19px;margin:10px 0 7px}
+.tag{display:inline-block;background:#382052;color:#d9b5ff;padding:5px 10px;border-radius:20px;font-size:10px;font-weight:900}
+.meta{font-size:12px;color:var(--muted);margin:5px 0}
+.price{color:var(--gold);font-weight:900;font-size:15px;margin:14px 0}
+.cardBody button{width:100%;padding:12px;border-radius:11px;background:#382052;color:white;font-weight:800}
 .cardBody button:hover{background:var(--purple)}
 
-/* ORGANIZER BANNER */
-
-.banner{
-margin:35px 0;
-padding:35px;
-border-radius:23px;
-border:1px solid #6535a0;
-background:
-radial-gradient(circle at 90% 10%,#7830b855,transparent 35%),
-linear-gradient(110deg,#25153e,#141020);
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:20px;
-}
-
+/* ORGANIZER */
+.banner{margin:35px 0;padding:35px;border-radius:23px;border:1px solid #6535a0;background:radial-gradient(circle at 90% 10%,#7830b855,transparent 35%),linear-gradient(110deg,#25153e,#141020);display:flex;justify-content:space-between;align-items:center;gap:20px}
 .banner h2{margin:0;font-size:27px}
-
 .banner p{color:var(--muted)}
-
-.banner button{
-background:var(--gold);
-color:#21152c;
-padding:14px 20px;
-border-radius:12px;
-font-weight:900;
-}
+.banner button{background:var(--gold);color:#21152c;padding:14px 20px;border-radius:12px;font-weight:900}
 
 /* FOOTER */
-
-.footer{
-margin-top:45px;
-border-top:1px solid #29233d;
-padding:35px 0;
-color:var(--muted);
-font-size:13px;
-}
-
-.footerGrid{
-display:grid;
-grid-template-columns:2fr 1fr 1fr;
-gap:25px;
-}
-
+.footer{margin-top:45px;border-top:1px solid #29233d;padding:35px 0;color:var(--muted);font-size:13px}
+.footerGrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:25px}
 .footer h3{color:white}
-
 .footer a{display:block;margin:8px 0}
 
-/* PAGES */
-
+/* PAGES / BOOKING */
 .page{display:none;padding:28px 0 50px}
 .page.active{display:block}
-
-.back{
-background:transparent;
-border:1px solid #51436e;
-color:white;
-padding:11px 17px;
-border-radius:10px;
-margin-bottom:18px;
-}
-
-.detailgrid{
-display:grid;
-grid-template-columns:1.2fr .8fr;
-gap:18px;
-}
-
-.panel{
-background:var(--panel);
-border:1px solid #302746;
-border-radius:18px;
-padding:22px;
-}
-
-.ticketrow{
-display:flex;
-justify-content:space-between;
-align-items:center;
-border-bottom:1px solid #332b48;
-padding:14px 0;
-gap:12px;
-}
-
+.back{background:transparent;border:1px solid #51436e;color:white;padding:11px 17px;border-radius:10px;margin-bottom:18px}
+.detailgrid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+.panel{background:var(--panel);border:1px solid #302746;border-radius:18px;padding:22px}
+.ticketrow{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #332b48;padding:14px 0;gap:12px}
 .qty{display:flex;align-items:center;gap:10px}
-
-.qty button{
-padding:6px 11px;
-border-radius:8px;
-background:var(--purple);
-color:white;
-}
-
+.qty button{padding:6px 11px;border-radius:8px;background:var(--purple);color:white}
 .formrow{display:grid;gap:7px;margin:14px 0}
-
-.formrow input,.formrow select{
-background:#0d0b19;
-color:white;
-border:1px solid #403456;
-border-radius:10px;
-padding:13px;
-width:100%;
-}
-
-#details .panel>button,
-#checkout .panel>button{
-width:100%;
-padding:14px;
-background:var(--purple);
-color:white;
-border-radius:11px;
-font-weight:800;
-}
-
-.qr{
-width:150px;
-height:150px;
-background:repeating-conic-gradient(#111 0 25%,#fff 0 50%) 0/18px 18px;
-border:10px solid white;
-margin:15px auto;
-}
-
+.formrow input,.formrow select{background:#0d0b19;color:white;border:1px solid #403456;border-radius:10px;padding:13px;width:100%}
+#details .panel>button,#checkout .panel>button{width:100%;padding:14px;background:var(--purple);color:white;border-radius:11px;font-weight:800}
+.qr{width:150px;height:150px;background:repeating-conic-gradient(#111 0 25%,#fff 0 50%) 0/18px 18px;border:10px solid white;margin:15px auto}
 .success{text-align:center}
-
 .hidden{display:none!important}
 
-/* RESPONSIVE */
-
 @media(max-width:800px){
-.wrap{padding:0 15px}
-.nav{height:65px}
-.navlinks{display:none}
-.nav button{font-size:12px;padding:10px}
-.heroBox{padding:28px;min-height:440px}
-.hero h1{font-size:43px}
-.cats{grid-template-columns:repeat(3,1fr)}
-.cards{grid-template-columns:repeat(2,1fr)}
-.detailgrid{grid-template-columns:1fr}
-.footerGrid{grid-template-columns:1fr 1fr}
+ .wrap{padding:0 15px}.nav{height:65px}.navlinks{display:none}.nav button{font-size:12px;padding:10px 14px}
+ .heroBox{padding:30px;min-height:390px}.hero h1{font-size:43px}
+ .cats{grid-template-columns:repeat(3,1fr)}.cards{grid-template-columns:repeat(2,1fr)}
+ .detailgrid{grid-template-columns:1fr}.footerGrid{grid-template-columns:1fr 1fr}
 }
-
 @media(max-width:520px){
-.hero{padding-top:17px}
-.heroBox{padding:23px;min-height:430px}
-.hero h1{font-size:39px}
-.hero p{font-size:14px}
-.searchBox{flex-direction:column}
-.searchBox button{width:100%}
-.trust{gap:12px;font-size:11px}
-.cats{gap:8px}
-.cat{padding:15px 5px}
-.cat b{font-size:24px}
-.cat span{font-size:11px}
-.cards{grid-template-columns:1fr}
-.poster{height:190px}
-.banner{display:block;padding:24px}
-.banner button{margin-top:10px;width:100%}
-.sectionHead h2{font-size:21px}
-.footerGrid{grid-template-columns:1fr}
-.ticketrow{flex-wrap:wrap}
+ .hero{padding-top:0}.heroBox{padding:23px;min-height:390px}
+ .hero h1{font-size:39px;letter-spacing:-1.3px}.hero p{font-size:14px}
+ .searchBox{flex-direction:row;border-radius:16px}.searchBox input{padding:10px 8px;font-size:12px}
+ .searchBox button{width:auto;border-radius:12px;padding:10px 12px;font-size:12px;white-space:nowrap}
+ .trust{gap:12px;font-size:10px}.cats{gap:8px}.cat{padding:15px 5px}.cat b{font-size:24px}.cat span{font-size:11px}
+ .cards{grid-template-columns:1fr}.poster{height:190px}
+ .banner{display:block;padding:24px}.banner button{margin-top:10px;width:100%}
+ .sectionHead h2{font-size:21px}.footerGrid{grid-template-columns:1fr}.ticketrow{flex-wrap:wrap}
 }
 </style>
 </head>
-
 <body>
-
 <header class="top">
-<div class="wrap nav">
-<a class="logo" href="#" onclick="show('home')">EVENTIA<span>AFRICA</span></a>
-
-<nav class="navlinks">
-<a href="#" onclick="show('home')">Accueil</a>
-<a href="#events" onclick="show('home')">Événements</a>
-<a href="organisateur.html">Organisateurs</a>
-</nav>
-
-<button onclick="show('organizer')">Organiser un événement ↗</button>
-</div>
+ <div class="wrap nav">
+  <a class="logo" href="#" onclick="show('home')">EVENTIA<span>AFRICA</span></a>
+  <nav class="navlinks">
+   <a href="#" onclick="show('home')">Accueil</a>
+   <a href="#events" onclick="show('home')">Événements</a>
+   <a href="organisateur.html">Organisateurs</a>
+  </nav>
+  <button onclick="show('organizer')">Organiser un événement ↗</button>
+ </div>
 </header>
 
 <main class="wrap">
-
-<!-- ACCUEIL -->
-
 <section id="home" class="page active">
+ <div class="hero">
+  <div class="heroBox">
+   <div class="eyebrow">✦ DES MILLIERS D'ÉVÉNEMENTS À DÉCOUVRIR</div>
+   <h1>Votre prochaine sortie<br><em>commence ici.</em></h1>
+   <p>Découvrez les meilleurs concerts, festivals, soirées et spectacles près de chez vous. Réservez vos billets en quelques secondes.</p>
+   <div class="heroButtons">
+    <button class="primary" onclick="document.getElementById('events').scrollIntoView({behavior:'smooth'})">Explorer les événements →</button>
+    <button class="secondary" onclick="show('organizer')">Publier un événement</button>
+   </div>
+   <div class="searchBox">
+    <input id="search" placeholder="Rechercher une ville ou un événement..." oninput="filterEvents()">
+    <button onclick="filterEvents()">⌕ Rechercher</button>
+   </div>
+  </div>
+ </div>
 
-<div class="hero">
-<div class="heroBox">
+ <div class="trust">
+  <span>✦ <strong>Événements à proximité</strong></span>
+  <span>✦ <strong>Réservation simplifiée</strong></span>
+  <span>✦ <strong>Billets numériques</strong></span>
+ </div>
 
-<div class="eyebrow">✦ LA PLATEFORME ÉVÉNEMENTIELLE AFRICAINE</div>
+ <section class="section">
+  <div class="sectionHead">
+   <div><div class="eyebrow">EXPLOREZ</div><h2>Découvrez par catégorie</h2></div>
+   <span class="muted">Trouvez votre prochaine expérience</span>
+  </div>
+  <div class="cats">
+   <div class="cat"><b>♫</b><span>Concerts</span></div>
+   <div class="cat"><b>▦</b><span>Conférences</span></div>
+   <div class="cat"><b>🏆</b><span>Sports</span></div>
+   <div class="cat"><b>✦</b><span>Festivals</span></div>
+   <div class="cat"><b>🎭</b><span>Spectacles</span></div>
+   <div class="cat"><b>◎</b><span>Culture</span></div>
+  </div>
+ </section>
 
-<h1>
-Découvrez.<br>
-<em>Réservez. Vivez.</em>
-</h1>
+ <section class="section" id="events">
+  <div class="sectionHead">
+   <div><div class="eyebrow">À NE PAS MANQUER</div><h2>Événements à découvrir</h2></div>
+   <span class="muted">Découvrez les prochaines sorties</span>
+  </div>
+  <div class="cards" id="eventCards"><p class="muted">Chargement des événements...</p></div>
+  <p id="noResults" class="muted hidden">Aucun événement correspondant.</p>
+ </section>
 
-<p>
-Les meilleurs événements d'Afrique sont à portée de main.
-Concerts, festivals, conférences, spectacles et expériences uniques.
-</p>
-
-<div class="heroButtons">
-<button class="primary" onclick="document.getElementById('events').scrollIntoView({behavior:'smooth'})">
-Explorer les événements →
-</button>
-
-<button class="secondary" onclick="show('organizer')">
-Publier un événement
-</button>
-</div>
-
-<div class="searchBox">
-<input id="search" placeholder="Rechercher un événement ou une ville..." oninput="filterEvents()">
-<button onclick="filterEvents()">Rechercher</button>
-</div>
-
-</div>
-</div>
-
-<div class="trust">
-<span>✦ <strong>Événements africains</strong></span>
-<span>✦ <strong>Réservation simplifiée</strong></span>
-<span>✦ <strong>Billets numériques</strong></span>
-</div>
-
-<!-- CATEGORIES -->
-
-<section class="section">
-
-<div class="sectionHead">
-<div>
-<div class="eyebrow">EXPLOREZ</div>
-<h2>Découvrez par catégorie</h2>
-</div>
-<span class="muted">Trouvez votre prochaine expérience</span>
-</div>
-
-<div class="cats">
-
-<div class="cat">
-<b>♫</b>
-<span>Concerts</span>
-</div>
-
-<div class="cat">
-<b>▦</b>
-<span>Conférences</span>
-</div>
-
-<div class="cat">
-<b>🏆</b>
-<span>Sports</span>
-</div>
-
-<div class="cat">
-<b>✦</b>
-<span>Festivals</span>
-</div>
-
-<div class="cat">
-<b>🎭</b>
-<span>Spectacles</span>
-</div>
-
-<div class="cat">
-<b>◎</b>
-<span>Culture</span>
-</div>
-
-</div>
+ <div class="banner">
+  <div><div class="eyebrow">VOUS ÊTES ORGANISATEUR ?</div><h2>Donnez vie à vos événements.</h2><p>Publiez vos événements et gérez vos billets depuis EVENTIAFRICA.</p></div>
+  <button onclick="show('organizer')">Devenir organisateur →</button>
+ </div>
 </section>
-
-<!-- EVENTS -->
-
-<section class="section" id="events">
-
-<div class="sectionHead">
-<div>
-<div class="eyebrow">À NE PAS MANQUER</div>
-<h2>Événements à découvrir</h2>
-</div>
-<span class="muted">Chargement des événements...</span>
-</div>
-
-<div class="cards" id="eventCards">
-<p class="muted">Chargement des événements...</p>
-</div>
-
-<p id="noResults" class="muted hidden">
-Aucun événement correspondant.
-</p>
-
-</section>
-
-<!-- ORGANIZER -->
-
-<div class="banner">
-<div>
-<div class="eyebrow">VOUS ÊTES ORGANISATEUR ?</div>
-<h2>Donnez vie à vos événements.</h2>
-<p>Publiez vos événements et gérez vos billets depuis EVENTIAFRICA.</p>
-</div>
-
-<button onclick="show('organizer')">
-Devenir organisateur →
-</button>
-</div>
-
-</section>
-
-<!-- DETAILS -->
 
 <section id="details" class="page">
-
-<button class="back" onclick="show('home')">← Retour aux événements</button>
-
-<div class="detailgrid">
-
-<div class="panel">
-
-<span class="tag">ÉVÉNEMENT</span>
-
-<h1 id="eventName">Événement</h1>
-
-<p class="muted" id="eventPlace"></p>
-
-<p>
-Vivez une expérience inoubliable. Retrouvez ici les informations pratiques et choisissez votre catégorie de billet.
-</p>
-
-<h3>Choisissez vos billets</h3>
-
-<div class="ticketrow">
-<div><b>Standard</b><div class="meta">Accès général</div></div>
-<div class="qty">
-<span>5 000 FCFA</span>
-<button onclick="changeQty('standard',-1)">−</button>
-<b id="standardQty">0</b>
-<button onclick="changeQty('standard',1)">+</button>
-</div>
-</div>
-
-<div class="ticketrow">
-<div><b>VIP</b><div class="meta">Accès privilégié</div></div>
-<div class="qty">
-<span>15 000 FCFA</span>
-<button onclick="changeQty('vip',-1)">−</button>
-<b id="vipQty">0</b>
-<button onclick="changeQty('vip',1)">+</button>
-</div>
-</div>
-
-<div class="ticketrow">
-<div><b>Premium</b><div class="meta">Expérience premium</div></div>
-<div class="qty">
-<span>25 000 FCFA</span>
-<button onclick="changeQty('premium',-1)">−</button>
-<b id="premiumQty">0</b>
-<button onclick="changeQty('premium',1)">+</button>
-</div>
-</div>
-
-<h3 id="total">Total : 0 FCFA</h3>
-
-<button onclick="showCheckout()">Continuer la réservation</button>
-
-</div>
-
-<aside class="panel">
-<h3>Informations</h3>
-<p class="muted">
-La date, le lieu exact et les conditions seront confirmés par l'organisateur lors de la publication réelle.
-</p>
-<span class="tag">DÉMO — PAS DE VENTE RÉELLE</span>
-</aside>
-
-</div>
+ <button class="back" onclick="show('home')">← Retour aux événements</button>
+ <div class="detailgrid">
+  <div class="panel">
+   <span class="tag">ÉVÉNEMENT</span>
+   <h1 id="eventName">Événement</h1>
+   <p class="muted" id="eventPlace"></p>
+   <p>Vivez une expérience inoubliable. Retrouvez ici les informations pratiques et choisissez votre catégorie de billet.</p>
+   <h3>Choisissez vos billets</h3>
+   <div class="ticketrow"><div><b>Standard</b><div class="meta">Accès général</div></div><div class="qty"><span>5 000 FCFA</span><button onclick="changeQty('standard',-1)">−</button><b id="standardQty">0</b><button onclick="changeQty('standard',1)">+</button></div></div>
+   <div class="ticketrow"><div><b>VIP</b><div class="meta">Accès privilégié</div></div><div class="qty"><span>15 000 FCFA</span><button onclick="changeQty('vip',-1)">−</button><b id="vipQty">0</b><button onclick="changeQty('vip',1)">+</button></div></div>
+   <div class="ticketrow"><div><b>Premium</b><div class="meta">Expérience premium</div></div><div class="qty"><span>25 000 FCFA</span><button onclick="changeQty('premium',-1)">−</button><b id="premiumQty">0</b><button onclick="changeQty('premium',1)">+</button></div></div>
+   <h3 id="total">Total : 0 FCFA</h3>
+   <button onclick="showCheckout()">Continuer la réservation</button>
+  </div>
+  <aside class="panel"><h3>Informations</h3><p class="muted">La date, le lieu exact et les conditions seront confirmés par l'organisateur lors de la publication réelle.</p><span class="tag">DÉMO — PAS DE VENTE RÉELLE</span></aside>
+ </div>
 </section>
-
-<!-- CHECKOUT -->
 
 <section id="checkout" class="page">
-
-<button class="back" onclick="show('details')">← Retour</button>
-
-<div class="panel" style="max-width:620px;margin:auto">
-
-<h1>Finaliser la réservation</h1>
-
-<p class="muted">Simulation uniquement : aucun paiement ne sera effectué.</p>
-
-<div class="formrow">
-<label>Nom complet</label>
-<input id="buyer" placeholder="Votre nom">
-</div>
-
-<div class="formrow">
-<label>Adresse e-mail</label>
-<input id="email" type="email" placeholder="vous@exemple.com">
-</div>
-
-<div class="formrow">
-<label>Moyen de paiement (simulation)</label>
-<select>
-<option>MTN MoMo — démo</option>
-<option>Orange Money — démo</option>
-<option>Carte bancaire — démo</option>
-</select>
-</div>
-
-<h3 id="checkoutTotal"></h3>
-
-<button onclick="createTicket()">Simuler ma réservation</button>
-
-</div>
+ <button class="back" onclick="show('details')">← Retour</button>
+ <div class="panel" style="max-width:620px;margin:auto">
+  <h1>Finaliser la réservation</h1>
+  <p class="muted">Simulation uniquement : aucun paiement ne sera effectué.</p>
+  <div class="formrow"><label>Nom complet</label><input id="buyer" placeholder="Votre nom"></div>
+  <div class="formrow"><label>Adresse e-mail</label><input id="email" type="email" placeholder="vous@exemple.com"></div>
+  <div class="formrow"><label>Moyen de paiement (simulation)</label><select><option>MTN MoMo — démo</option><option>Orange Money — démo</option><option>Carte bancaire — démo</option></select></div>
+  <h3 id="checkoutTotal"></h3>
+  <button onclick="createTicket()">Simuler ma réservation</button>
+ </div>
 </section>
-
-<!-- TICKET -->
 
 <section id="ticket" class="page">
-
-<div class="panel success" style="max-width:520px;margin:auto">
-
-<span class="tag">RÉSERVATION DE DÉMONSTRATION</span>
-
-<h1>Votre billet est prêt !</h1>
-
-<p class="muted">Ce billet est fictif et ne permet pas d'entrer à un événement réel.</p>
-
-<div class="qr" aria-label="QR décoratif non fonctionnel"></div>
-
-<h2 id="ticketEvent"></h2>
-
-<p id="ticketBuyer" class="muted"></p>
-
-<b id="ticketRef"></b>
-
-<p class="meta">QR décoratif — validation non connectée</p>
-
-<button onclick="show('home')" class="primary">Retour à l'accueil</button>
-
-</div>
+ <div class="panel success" style="max-width:520px;margin:auto">
+  <span class="tag">RÉSERVATION DE DÉMONSTRATION</span>
+  <h1>Votre billet est prêt !</h1>
+  <p class="muted">Ce billet est fictif et ne permet pas d'entrer à un événement réel.</p>
+  <div class="qr" aria-label="QR décoratif non fonctionnel"></div>
+  <h2 id="ticketEvent"></h2><p id="ticketBuyer" class="muted"></p><b id="ticketRef"></b>
+  <p class="meta">QR décoratif — validation non connectée</p>
+  <button onclick="show('home')" class="primary">Retour à l'accueil</button>
+ </div>
 </section>
-
-<!-- ORGANIZER REDIRECTION -->
 
 <section id="organizer" class="page">
-<div class="panel">
-<h2>Espace organisateur</h2>
-<p class="muted">Redirection vers votre espace organisateur...</p>
-<button onclick="location.href='organisateur.html'">Accéder à mon espace</button>
-</div>
+ <div class="panel"><h2>Espace organisateur</h2><p class="muted">Redirection vers votre espace organisateur...</p><button onclick="location.href='organisateur.html'">Accéder à mon espace</button></div>
 </section>
-
 </main>
 
 <footer class="footer">
-<div class="wrap footerGrid">
-
-<div>
-<div class="logo">EVENTIA<span>AFRICA</span></div>
-<p>Découvrez. Réservez. Vivez.</p>
-<p>La nouvelle expérience de billetterie en Afrique.</p>
-</div>
-
-<div>
-<h3>Navigation</h3>
-<a href="#" onclick="show('home')">Accueil</a>
-<a href="#events" onclick="show('home')">Événements</a>
-<a href="organisateur.html">Organisateurs</a>
-</div>
-
-<div>
-<h3>EVENTIAFRICA</h3>
-<a href="#">À propos</a>
-<a href="#">Conditions d'utilisation</a>
-<a href="#">Confidentialité</a>
-</div>
-
-</div>
-
-<div class="wrap" style="margin-top:25px;border-top:1px solid #29233d;padding-top:18px">
-© 2026 EVENTIAFRICA. Tous droits réservés.
-</div>
+ <div class="wrap footerGrid">
+  <div><div class="logo">EVENTIA<span>AFRICA</span></div><p>Découvrez. Réservez. Vivez.</p><p>La nouvelle expérience de billetterie en Afrique.</p></div>
+  <div><h3>Navigation</h3><a href="#" onclick="show('home')">Accueil</a><a href="#events" onclick="show('home')">Événements</a><a href="organisateur.html">Organisateurs</a></div>
+  <div><h3>EVENTIAFRICA</h3><a href="#">À propos</a><a href="#">Conditions d'utilisation</a><a href="#">Confidentialité</a></div>
+ </div>
+ <div class="wrap" style="margin-top:25px;border-top:1px solid #29233d;padding-top:18px">© 2026 EVENTIAFRICA. Tous droits réservés.</div>
 </footer>
 
 <script>
@@ -818,86 +245,51 @@ let current={name:'',place:''};
 let ref='';
 
 function show(id){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-window.scrollTo({top:0,behavior:'smooth'});
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ const target=document.getElementById(id);
+ if(target) target.classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
 }
-
 function openEvent(name,place,price){
-current={name,place};
-document.getElementById('eventName').textContent=name;
-document.getElementById('eventPlace').textContent='📍 '+place;
-qty={standard:0,vip:0,premium:0};
-updateQty();
-show('details');
+ current={name,place};
+ document.getElementById('eventName').textContent=name;
+ document.getElementById('eventPlace').textContent='📍 '+place;
+ qty={standard:0,vip:0,premium:0};
+ updateQty();show('details');
 }
-
-function changeQty(k,d){
-qty[k]=Math.max(0,Math.min(10,qty[k]+d));
-updateQty();
-}
-
+function changeQty(k,d){qty[k]=Math.max(0,Math.min(10,qty[k]+d));updateQty()}
 function updateQty(){
-['standard','vip','premium'].forEach(k=>{
-document.getElementById(k+'Qty').textContent=qty[k];
-});
-document.getElementById('total').textContent=
-'Total : '+total().toLocaleString('fr-FR')+' FCFA';
+ ['standard','vip','premium'].forEach(k=>document.getElementById(k+'Qty').textContent=qty[k]);
+ document.getElementById('total').textContent='Total : '+total().toLocaleString('fr-FR')+' FCFA';
 }
-
-function total(){
-return qty.standard*5000+
-qty.vip*15000+
-qty.premium*25000;
-}
-
+function total(){return qty.standard*5000+qty.vip*15000+qty.premium*25000}
 function showCheckout(){
-if(total()===0){
-alert('Choisis au moins un billet.');
-return;
+ if(total()===0){alert('Choisis au moins un billet.');return}
+ document.getElementById('checkoutTotal').textContent='Total de démonstration : '+total().toLocaleString('fr-FR')+' FCFA';
+ show('checkout');
 }
-document.getElementById('checkoutTotal').textContent=
-'Total de démonstration : '+total().toLocaleString('fr-FR')+' FCFA';
-show('checkout');
-}
-
 function createTicket(){
-let n=document.getElementById('buyer').value.trim();
-let e=document.getElementById('email').value.trim();
-
-if(!n||!e||!e.includes('@')){
-alert('Entre ton nom et une adresse e-mail valide.');
-return;
+ let n=document.getElementById('buyer').value.trim();
+ let e=document.getElementById('email').value.trim();
+ if(!n||!e||!e.includes('@')){alert('Entre ton nom et une adresse e-mail valide.');return}
+ ref='DEMO-'+Math.random().toString(36).slice(2,9).toUpperCase();
+ document.getElementById('ticketEvent').textContent=current.name;
+ document.getElementById('ticketBuyer').textContent=n+' • '+e;
+ document.getElementById('ticketRef').textContent=ref;
+ show('ticket');
 }
-
-ref='DEMO-'+Math.random().toString(36).slice(2,9).toUpperCase();
-
-document.getElementById('ticketEvent').textContent=current.name;
-document.getElementById('ticketBuyer').textContent=n+' • '+e;
-document.getElementById('ticketRef').textContent=ref;
-
-show('ticket');
-}
-
 function filterEvents(){
-let q=document.getElementById('search').value.toLowerCase().trim();
-let cards=[...document.querySelectorAll('#eventCards .card')];
-let count=0;
-
-cards.forEach(c=>{
-let ok=(c.dataset.search||'').includes(q)||
-c.innerText.toLowerCase().includes(q);
-
-c.style.display=ok?'':'none';
-if(ok)count++;
-});
-
-document.getElementById('noResults').classList.toggle('hidden',count>0);
+ let q=document.getElementById('search').value.toLowerCase().trim();
+ let cards=[...document.querySelectorAll('#eventCards .card')];
+ let count=0;
+ cards.forEach(c=>{
+  let ok=(c.dataset.search||'').toLowerCase().includes(q)||c.innerText.toLowerCase().includes(q);
+  c.style.display=ok?'':'none';if(ok)count++;
+ });
+ document.getElementById('noResults').classList.toggle('hidden',count>0);
 }
 </script>
-
 <script src="events15.js"></script>
 <script src="organizer15.js"></script>
-
 </body>
 </html>

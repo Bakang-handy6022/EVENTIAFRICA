@@ -44,6 +44,7 @@ aside nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}aside nav butt
 <label style="display:flex;gap:6px;align-items:center"><input id="sh" type="checkbox" style="width:auto">Afficher le mot de passe</label>
 <div id="rules" class="m hid" style="font-size:12px;margin:8px 0"></div><p id="am" style="min-height:18px"></p>
 <button id="li" style="width:100%">Se connecter</button><button id="su" class="g" style="width:100%;margin-top:8px">Créer un compte organisateur</button>
+<div id="vf" class="hid"><label for="code">Code reçu par e-mail</label><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10"><button id="vc" style="width:100%;margin-top:8px">Confirmer le code</button><button id="rc" class="g" style="width:100%;margin-top:8px">Renvoyer le code</button></div>
 <p style="text-align:center"><a href="index.html" class="m">← Retour au site public</a></p></div></div>
 <div id="app" class="hid"><aside><div class="logo">EVENTIA<span>AFRICA</span></div><p class="m" id="who" style="word-break:break-all;font-size:12px"></p>
 <nav><button data-v="home">📊 Aperçu</button><button data-v="events">🎫 Mes événements</button><button data-v="new">➕ Nouvel événement</button><button data-v="scan">📷 Contrôle d'entrée</button><button data-v="orders">🧾 Commandes</button></nav>
@@ -65,7 +66,7 @@ const paint=()=>{const p=$('#pw').value;$('#rules').innerHTML='Pour créer un co
 $('#pw').oninput=paint;paint();$('#sh').onchange=()=>$('#pw').type=$('#sh').checked?'text':'password';
 const am=(t,ok)=>{$('#am').textContent=t;$('#am').style.color=ok?'var(--ok)':'var(--er)'};
 async function auth(path,b){const r=await fetch(U+'/auth/v1/'+path,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify(b)});const j=await r.json();if(!r.ok)throw new Error(j.msg||j.error_description||j.message||'Erreur');return j}
-$('#li').onclick=async()=>{try{am('Connexion…',1);const j=await auth('token?grant_type=password',{email:$('#em').value.trim(),password:$('#pw').value});save({t:j.access_token,uid:j.user.id,email:j.user.email});start()}catch(e){am(e.message)}};
+$('#li').onclick=async()=>{try{am('Connexion…',1);const j=await auth('token?grant_type=password',{email:$('#em').value.trim(),password:$('#pw').value});save({t:j.access_token,uid:j.user.id,email:j.user.email});start()}catch(e){if(/not confirmed/i.test(e.message))attente($('#em').value.trim());else am(e.message)}};
 let creation=false;
 function mode(c){creation=c;$('#inf').classList.toggle('hid',!c);$('#rules').classList.toggle('hid',!c);$('#li').textContent=c?'Créer mon compte':'Se connecter';$('#su').textContent=c?"J'ai déjà un compte":'Créer un compte organisateur';am('')}
 const connexion=$('#li').onclick;
@@ -75,8 +76,14 @@ async function creer(){const d={};['nom','prenom','telephone','nationalite'].for
  if(!d.nom||!d.prenom||!d.telephone||!d.nationalite||!$('#em').value.trim())return am('Remplissez tous les champs.');
  d.telephone=d.telephone.replace(/[\s.()-]/g,'');if(!/^\+?\d{8,15}$/.test(d.telephone))return am('Numéro de téléphone invalide.');
  const m=RULES.filter(r=>!r[1]($('#pw').value));if(m.length)return am('Mot de passe trop faible. Il manque : '+m.map(r=>r[0]).join(', ')+'.');
- try{am('Création…',1);const j=await auth('signup',{email:$('#em').value.trim(),password:$('#pw').value,data:d});if(j.access_token){save({t:j.access_token,uid:j.user.id,email:j.user.email});start()}else{mode(false);am("Compte créé. Confirmez l'e-mail reçu, puis connectez-vous.",1)}}catch(e){am(e.message)}};
+ d.display_name=d.nom+' '+d.prenom;
+ try{am('Création…',1);const j=await auth('signup',{email:$('#em').value.trim(),password:$('#pw').value,data:d});if(j.access_token){save({t:j.access_token,uid:j.user.id,email:j.user.email});start()}else{mode(false);attente($('#em').value.trim())}}catch(e){am(e.message)}};
 $('#out').onclick=()=>{save(null);location.reload()};
+let aConfirmer='';
+function attente(e){aConfirmer=e;$('#vf').classList.remove('hid');am('Saisissez le code envoyé à '+e+' (regardez aussi les spams).',1)}
+$('#vc').onclick=async()=>{const c=$('#code').value.replace(/\D/g,'');if(c.length<6)return am('Saisissez le code complet.');
+ try{am('Vérification…',1);const j=await auth('verify',{type:'email',email:aConfirmer,token:c});save({t:j.access_token,uid:j.user.id,email:j.user.email});start()}catch(e){am('Code incorrect ou expiré.')}};
+$('#rc').onclick=async()=>{try{await auth('resend',{type:'signup',email:aConfirmer});am('Nouveau code envoyé.',1)}catch(e){am('Patientez une minute avant de réessayer.')}};
 // ---- données ----
 async function load(){const [st,evs]=await Promise.all([api('/rest/v1/rpc/organizer_dashboard',{m:'POST',b:'{}'}),api('/rest/v1/events?select=*&organizer_id=eq.'+S.uid+'&order=event_date.desc')]);
  const m={};st.forEach(e=>m[e.id]=e);D.evs=evs.map(e=>({...e,s:m[e.id]||{tickets:[],orders:[],revenue:0}}))}
@@ -85,7 +92,7 @@ function go(v){if(!profilOK)return;stopCam();document.querySelectorAll('aside na
 document.querySelectorAll('aside nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
 async function start(){$('#auth').classList.add('hid');$('#app').classList.remove('hid');$('#who').textContent=S.email;$('#main').innerHTML='<p class="m">Chargement…</p>';
  try{const u=await api('/auth/v1/user'),p=u.user_metadata||{};if(!(p.nom&&p.prenom&&p.telephone&&p.nationalite))return profil(p);await dashboard(p)}catch(e){$('#main').innerHTML='<p style="color:var(--er)">'+esc(e.message)+'</p>'}}
-async function dashboard(p){profilOK=true;$('#who').textContent=p.prenom+' '+p.nom+' • '+S.email;await load();go('home')}
+async function dashboard(p){profilOK=true;$('#who').textContent=p.nom+' '+p.prenom;await load();go('home')}
 function profil(p){$('#main').innerHTML='<h1>Complétez votre profil</h1><p class="m">Ces informations sont obligatoires pour gérer vos événements.</p><form id="pf" class="card" style="max-width:480px">'+
  [['nom','Nom','family-name','text'],['prenom','Prénom','given-name','text'],['telephone','Numéro de téléphone','tel','tel'],['nationalite','Nationalité','off','text']].map(f=>'<label for="'+f[0]+'">'+f[1]+' *</label><input id="'+f[0]+'" type="'+f[3]+'" autocomplete="'+f[2]+'" maxlength="60" required value="'+esc(p[f[0]])+'">').join('')+
  '<p id="mp" style="min-height:18px;color:var(--er)"></p><button style="width:100%">Enregistrer</button></form>';
@@ -93,6 +100,7 @@ function profil(p){$('#main').innerHTML='<h1>Complétez votre profil</h1><p clas
  $('#pf').onsubmit=async ev=>{ev.preventDefault();const d={};['nom','prenom','telephone','nationalite'].forEach(k=>d[k]=$('#'+k).value.trim());
   if(!d.nom||!d.prenom||!d.nationalite)return $('#mp').textContent='Remplissez tous les champs.';
   d.telephone=d.telephone.replace(/[\s.()-]/g,'');if(!/^\+?\d{8,15}$/.test(d.telephone))return $('#mp').textContent='Numéro de téléphone invalide.';
+  d.display_name=d.nom+' '+d.prenom;
   const b=$('#pf button');b.disabled=true;try{await api('/auth/v1/user',{m:'PUT',b:JSON.stringify({data:d})});await dashboard(d)}catch(e){$('#mp').textContent=e.message;b.disabled=false}}}
 // ---- aperçu ----
 function pie(id,labels,data,fmt){const has=data.some(v=>v>0),col=['#8b35f5','#f5b82e','#7be0a0','#ff6b9a','#4cc9f0','#ffb86b','#c9a2ff'];

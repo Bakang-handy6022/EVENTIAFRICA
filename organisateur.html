@@ -40,9 +40,9 @@ aside nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}aside nav butt
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script></head>
 <body>
 <div id="auth"><div class="card"><div class="logo">EVENTIA<span>AFRICA</span></div><p class="m">Espace organisateur</p>
-<label>Adresse e-mail</label><input id="em" type="email"><label>Mot de passe</label><input id="pw" type="password">
+<div id="inf" class="hid"><label for="s_nom">Nom *</label><input id="s_nom" type="text" autocomplete="family-name" maxlength="60"><label for="s_prenom">Prénom *</label><input id="s_prenom" type="text" autocomplete="given-name" maxlength="60"><label for="s_telephone">Numéro de téléphone *</label><input id="s_telephone" type="tel" autocomplete="tel" maxlength="60" placeholder="+237 6XX XXX XXX"><label for="s_nationalite">Nationalité *</label><input id="s_nationalite" type="text" autocomplete="off" maxlength="60"></div><label>Adresse e-mail</label><input id="em" type="email"><label>Mot de passe</label><input id="pw" type="password">
 <label style="display:flex;gap:6px;align-items:center"><input id="sh" type="checkbox" style="width:auto">Afficher le mot de passe</label>
-<div id="rules" class="m" style="font-size:12px;margin:8px 0"></div><p id="am" style="min-height:18px"></p>
+<div id="rules" class="m hid" style="font-size:12px;margin:8px 0"></div><p id="am" style="min-height:18px"></p>
 <button id="li" style="width:100%">Se connecter</button><button id="su" class="g" style="width:100%;margin-top:8px">Créer un compte organisateur</button>
 <p style="text-align:center"><a href="index.html" class="m">← Retour au site public</a></p></div></div>
 <div id="app" class="hid"><aside><div class="logo">EVENTIA<span>AFRICA</span></div><p class="m" id="who" style="word-break:break-all;font-size:12px"></p>
@@ -66,8 +66,16 @@ $('#pw').oninput=paint;paint();$('#sh').onchange=()=>$('#pw').type=$('#sh').chec
 const am=(t,ok)=>{$('#am').textContent=t;$('#am').style.color=ok?'var(--ok)':'var(--er)'};
 async function auth(path,b){const r=await fetch(U+'/auth/v1/'+path,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify(b)});const j=await r.json();if(!r.ok)throw new Error(j.msg||j.error_description||j.message||'Erreur');return j}
 $('#li').onclick=async()=>{try{am('Connexion…',1);const j=await auth('token?grant_type=password',{email:$('#em').value.trim(),password:$('#pw').value});save({t:j.access_token,uid:j.user.id,email:j.user.email});start()}catch(e){am(e.message)}};
-$('#su').onclick=async()=>{const m=RULES.filter(r=>!r[1]($('#pw').value));if(m.length)return am('Mot de passe trop faible. Il manque : '+m.map(r=>r[0]).join(', ')+'.');
- try{const j=await auth('signup',{email:$('#em').value.trim(),password:$('#pw').value});if(j.access_token){save({t:j.access_token,uid:j.user.id,email:j.user.email});start()}else am("Compte créé. Confirmez l'e-mail reçu, puis connectez-vous.",1)}catch(e){am(e.message)}};
+let creation=false;
+function mode(c){creation=c;$('#inf').classList.toggle('hid',!c);$('#rules').classList.toggle('hid',!c);$('#li').textContent=c?'Créer mon compte':'Se connecter';$('#su').textContent=c?"J'ai déjà un compte":'Créer un compte organisateur';am('')}
+const connexion=$('#li').onclick;
+$('#li').onclick=()=>creation?creer():connexion();
+$('#su').onclick=()=>mode(!creation);
+async function creer(){const d={};['nom','prenom','telephone','nationalite'].forEach(k=>d[k]=$('#s_'+k).value.trim());
+ if(!d.nom||!d.prenom||!d.telephone||!d.nationalite||!$('#em').value.trim())return am('Remplissez tous les champs.');
+ d.telephone=d.telephone.replace(/[\s.()-]/g,'');if(!/^\+?\d{8,15}$/.test(d.telephone))return am('Numéro de téléphone invalide.');
+ const m=RULES.filter(r=>!r[1]($('#pw').value));if(m.length)return am('Mot de passe trop faible. Il manque : '+m.map(r=>r[0]).join(', ')+'.');
+ try{am('Création…',1);const j=await auth('signup',{email:$('#em').value.trim(),password:$('#pw').value,data:d});if(j.access_token){save({t:j.access_token,uid:j.user.id,email:j.user.email});start()}else{mode(false);am("Compte créé. Confirmez l'e-mail reçu, puis connectez-vous.",1)}}catch(e){am(e.message)}};
 $('#out').onclick=()=>{save(null);location.reload()};
 // ---- données ----
 async function load(){const [st,evs]=await Promise.all([api('/rest/v1/rpc/organizer_dashboard',{m:'POST',b:'{}'}),api('/rest/v1/events?select=*&organizer_id=eq.'+S.uid+'&order=event_date.desc')]);

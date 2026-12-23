@@ -54,7 +54,7 @@ const U='https://kezskzsnukjecsaormil.supabase.co',K='sb_publishable_HE6EMjUldgL
 const $=s=>document.querySelector(s),esc=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fc=n=>Number(n||0).toLocaleString('fr-FR')+' FCFA',CATS=[['concert','Concert'],['conference','Conférence'],['sport','Sport'],['festival','Festival'],['spectacle','Spectacle'],['culture','Culture'],['autre','Autre']];
 const ST={draft:'Brouillon',published:'Publié',cancelled:'Annulé'};
-let S=null,D={evs:[],st:[]},charts=[],stopCam=()=>{};try{S=JSON.parse(sessionStorage.getItem('s')||'null')}catch(e){}
+let S=null,profilOK=false,D={evs:[],st:[]},charts=[],stopCam=()=>{};try{S=JSON.parse(sessionStorage.getItem('s')||'null')}catch(e){}
 const save=s=>{S=s;try{s?sessionStorage.setItem('s',JSON.stringify(s)):sessionStorage.removeItem('s')}catch(e){}};
 async function api(p,o={}){const h={apikey:K,'Content-Type':'application/json',...(o.h||{})};if(S)h.Authorization='Bearer '+S.t;
  const r=await fetch(U+p,{method:o.m||'GET',headers:h,body:o.b});let j=null;try{j=await r.json()}catch(e){}
@@ -73,9 +73,19 @@ $('#out').onclick=()=>{save(null);location.reload()};
 async function load(){const [st,evs]=await Promise.all([api('/rest/v1/rpc/organizer_dashboard',{m:'POST',b:'{}'}),api('/rest/v1/events?select=*&organizer_id=eq.'+S.uid+'&order=event_date.desc')]);
  const m={};st.forEach(e=>m[e.id]=e);D.evs=evs.map(e=>({...e,s:m[e.id]||{tickets:[],orders:[],revenue:0}}))}
 const sum=(a,f)=>a.reduce((x,y)=>x+Number(f(y)||0),0),sold=e=>sum(e.s.tickets,t=>t.sold),cap=e=>sum(e.s.tickets,t=>t.total),res=e=>sum(e.s.tickets,t=>t.reserved);
-function go(v){stopCam();document.querySelectorAll('aside nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));charts.forEach(c=>c.destroy());charts=[];({home,events,new:newEv,scan,orders})[v]()}
+function go(v){if(!profilOK)return;stopCam();document.querySelectorAll('aside nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));charts.forEach(c=>c.destroy());charts=[];({home,events,new:newEv,scan,orders})[v]()}
 document.querySelectorAll('aside nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
-async function start(){$('#auth').classList.add('hid');$('#app').classList.remove('hid');$('#who').textContent=S.email;$('#main').innerHTML='<p class="m">Chargement…</p>';try{await load();go('home')}catch(e){$('#main').innerHTML='<p style="color:var(--er)">'+esc(e.message)+'</p>'}}
+async function start(){$('#auth').classList.add('hid');$('#app').classList.remove('hid');$('#who').textContent=S.email;$('#main').innerHTML='<p class="m">Chargement…</p>';
+ try{const u=await api('/auth/v1/user'),p=u.user_metadata||{};if(!(p.nom&&p.prenom&&p.telephone&&p.nationalite))return profil(p);await dashboard(p)}catch(e){$('#main').innerHTML='<p style="color:var(--er)">'+esc(e.message)+'</p>'}}
+async function dashboard(p){profilOK=true;$('#who').textContent=p.prenom+' '+p.nom+' • '+S.email;await load();go('home')}
+function profil(p){$('#main').innerHTML='<h1>Complétez votre profil</h1><p class="m">Ces informations sont obligatoires pour gérer vos événements.</p><form id="pf" class="card" style="max-width:480px">'+
+ [['nom','Nom','family-name','text'],['prenom','Prénom','given-name','text'],['telephone','Numéro de téléphone','tel','tel'],['nationalite','Nationalité','off','text']].map(f=>'<label for="'+f[0]+'">'+f[1]+' *</label><input id="'+f[0]+'" type="'+f[3]+'" autocomplete="'+f[2]+'" maxlength="60" required value="'+esc(p[f[0]])+'">').join('')+
+ '<p id="mp" style="min-height:18px;color:var(--er)"></p><button style="width:100%">Enregistrer</button></form>';
+ $('#telephone').placeholder='+237 6XX XXX XXX';
+ $('#pf').onsubmit=async ev=>{ev.preventDefault();const d={};['nom','prenom','telephone','nationalite'].forEach(k=>d[k]=$('#'+k).value.trim());
+  if(!d.nom||!d.prenom||!d.nationalite)return $('#mp').textContent='Remplissez tous les champs.';
+  d.telephone=d.telephone.replace(/[\s.()-]/g,'');if(!/^\+?\d{8,15}$/.test(d.telephone))return $('#mp').textContent='Numéro de téléphone invalide.';
+  const b=$('#pf button');b.disabled=true;try{await api('/auth/v1/user',{m:'PUT',b:JSON.stringify({data:d})});await dashboard(d)}catch(e){$('#mp').textContent=e.message;b.disabled=false}}}
 // ---- aperçu ----
 function pie(id,labels,data,fmt){const has=data.some(v=>v>0),col=['#8b35f5','#f5b82e','#7be0a0','#ff6b9a','#4cc9f0','#ffb86b','#c9a2ff'];
  charts.push(new Chart($(id),{type:'doughnut',data:{labels:has?labels:['Aucune vente'],datasets:[{data:has?data:[1],backgroundColor:has?col:['#2d2848'],borderColor:'#16142a',borderWidth:has?3:0}]},

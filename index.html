@@ -40,6 +40,6 @@ function showCheckout(){if(total()===0){alert('Choisis au moins un billet.');ret
 function createTicket(){let n=document.getElementById('buyer').value.trim(),e=document.getElementById('email').value.trim();if(!n||!e||!e.includes('@')){alert('Entre ton nom et une adresse e-mail valide.');return}ref='DEMO-'+Math.random().toString(36).slice(2,9).toUpperCase();document.getElementById('ticketEvent').textContent=current.name;document.getElementById('ticketBuyer').textContent=n+' • '+e;document.getElementById('ticketRef').textContent=ref;show('ticket')}
 function filterEvents(){let q=document.getElementById('search').value.toLowerCase().trim(),cards=[...document.querySelectorAll('#eventCards .card')],count=0;cards.forEach(c=>{let ok=c.dataset.search.includes(q)||c.innerText.toLowerCase().includes(q);c.style.display=ok?'':'none';if(ok)count++});document.getElementById('noResults').classList.toggle('hidden',count>0)}
 </script>
-  <script src="events13.js"></script>
+  <script src="events15.js"></script>
   <script src="organizer13.js"></script>
 </body></html>

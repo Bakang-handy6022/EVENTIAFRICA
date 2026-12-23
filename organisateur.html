@@ -40,7 +40,7 @@ aside nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}aside nav butt
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script></head>
 <body>
 <div id="auth"><div class="card"><div class="logo">EVENTIA<span>AFRICA</span></div><p class="m">Espace organisateur</p>
-<div id="inf" class="hid"><label for="s_nom">Nom *</label><input id="s_nom" type="text" autocomplete="family-name" maxlength="60"><label for="s_prenom">Prénom *</label><input id="s_prenom" type="text" autocomplete="given-name" maxlength="60"><label for="s_telephone">Numéro de téléphone *</label><input id="s_telephone" type="tel" autocomplete="tel" maxlength="60" placeholder="+237 6XX XXX XXX"><label for="s_nationalite">Nationalité *</label><input id="s_nationalite" type="text" autocomplete="off" maxlength="60"></div><label>Adresse e-mail</label><input id="em" type="email"><label>Mot de passe</label><input id="pw" type="password">
+<div id="inf" class="hid"><label for="s_nom">Nom *</label><input id="s_nom" type="text" autocomplete="family-name" maxlength="60"><label for="s_prenom">Prénom *</label><input id="s_prenom" type="text" autocomplete="given-name" maxlength="60"><label for="s_telephone">Numéro de téléphone *</label><input id="s_telephone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="15" placeholder="2376XXXXXXXX"><label for="s_nationalite">Nationalité *</label><input id="s_nationalite" type="text" autocomplete="off" maxlength="60"></div><label>Adresse e-mail</label><input id="em" type="email"><label>Mot de passe</label><input id="pw" type="password">
 <label style="display:flex;gap:6px;align-items:center"><input id="sh" type="checkbox" style="width:auto">Afficher le mot de passe</label>
 <div id="rules" class="m hid" style="font-size:12px;margin:8px 0"></div><p id="am" style="min-height:18px"></p>
 <button id="li" style="width:100%">Se connecter</button><button id="su" class="g" style="width:100%;margin-top:8px">Créer un compte organisateur</button>
@@ -84,6 +84,7 @@ function attente(e){aConfirmer=e;$('#vf').classList.remove('hid');am('Saisissez 
 $('#vc').onclick=async()=>{const c=$('#code').value.replace(/\D/g,'');if(c.length<6)return am('Saisissez le code complet.');
  try{am('Vérification…',1);const j=await auth('verify',{type:'email',email:aConfirmer,token:c});save({t:j.access_token,uid:j.user.id,email:j.user.email});start()}catch(e){am('Code incorrect ou expiré.')}};
 $('#rc').onclick=async()=>{try{await auth('resend',{type:'signup',email:aConfirmer});am('Nouveau code envoyé.',1)}catch(e){am('Patientez une minute avant de réessayer.')}};
+document.addEventListener('input',e=>{if(['s_telephone','telephone','code'].includes(e.target.id))e.target.value=e.target.value.replace(/\D/g,'')});
 // ---- données ----
 async function load(){const [st,evs]=await Promise.all([api('/rest/v1/rpc/organizer_dashboard',{m:'POST',b:'{}'}),api('/rest/v1/events?select=*&organizer_id=eq.'+S.uid+'&order=event_date.desc')]);
  const m={};st.forEach(e=>m[e.id]=e);D.evs=evs.map(e=>({...e,s:m[e.id]||{tickets:[],orders:[],revenue:0}}))}
@@ -96,7 +97,7 @@ async function dashboard(p){profilOK=true;$('#who').textContent=p.nom+' '+p.pren
 function profil(p){$('#main').innerHTML='<h1>Complétez votre profil</h1><p class="m">Ces informations sont obligatoires pour gérer vos événements.</p><form id="pf" class="card" style="max-width:480px">'+
  [['nom','Nom','family-name','text'],['prenom','Prénom','given-name','text'],['telephone','Numéro de téléphone','tel','tel'],['nationalite','Nationalité','off','text']].map(f=>'<label for="'+f[0]+'">'+f[1]+' *</label><input id="'+f[0]+'" type="'+f[3]+'" autocomplete="'+f[2]+'" maxlength="60" required value="'+esc(p[f[0]])+'">').join('')+
  '<p id="mp" style="min-height:18px;color:var(--er)"></p><button style="width:100%">Enregistrer</button></form>';
- $('#telephone').placeholder='+237 6XX XXX XXX';
+ const t=$('#telephone');t.placeholder='2376XXXXXXXX';t.inputMode='numeric';t.maxLength=15;t.value=t.value.replace(/\D/g,'');
  $('#pf').onsubmit=async ev=>{ev.preventDefault();const d={};['nom','prenom','telephone','nationalite'].forEach(k=>d[k]=$('#'+k).value.trim());
   if(!d.nom||!d.prenom||!d.nationalite)return $('#mp').textContent='Remplissez tous les champs.';
   d.telephone=d.telephone.replace(/[\s.()-]/g,'');if(!/^\+?\d{8,15}$/.test(d.telephone))return $('#mp').textContent='Numéro de téléphone invalide.';

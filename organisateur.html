@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; connect-src 'self' https://kezskzsnukjecsaormil.supabase.co; media-src 'self' blob:; base-uri 'self'; form-action 'self'">
+<title>EVENTIAFRICA — Espace organisateur</title>
+<style>
+:root{--bg:#0b0a16;--p:#16142a;--p2:#1f1c38;--b:#2d2848;--v:#8b35f5;--g:#f5b82e;--m:#b9b3ca;--ok:#7be0a0;--w:#ffb86b;--er:#ff9a9a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font:14px/1.5 Inter,system-ui,Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 14px;background:var(--v);color:#fff;font-weight:700}
+button.g{background:transparent;border:1px solid var(--b)}button:disabled{opacity:.5}
+input,select,textarea{width:100%;background:#0d0b19;color:#fff;border:1px solid #403456;border-radius:10px;padding:10px}
+label{display:block;margin:10px 0 4px;color:var(--m);font-size:12px}.hid{display:none!important}.m{color:var(--m)}
+#auth{max-width:420px;margin:8vh auto;padding:0 16px}.card{background:var(--p);border:1px solid var(--b);border-radius:16px;padding:18px}
+.logo{font-size:22px;font-weight:900}.logo span{color:#ad68ff}
+#app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+aside{background:var(--p);border-right:1px solid var(--b);padding:16px;position:sticky;top:0;height:100vh}
+aside nav button{display:block;width:100%;text-align:left;background:transparent;color:#d9d3e7;margin:4px 0}
+aside nav button.on{background:var(--p2);color:#fff;border-left:3px solid var(--g)}
+main{padding:20px;max-width:1100px;width:100%}h1{margin:0 0 4px;font-size:22px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.kpi{background:var(--p);border:1px solid var(--b);border-radius:14px;padding:14px}.kpi b{display:block;font-size:22px}.kpi span{color:var(--m);font-size:12px}
+.grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.ev{background:var(--p);border:1px solid var(--b);border-radius:14px;overflow:hidden}.ev .im{height:130px;background:linear-gradient(135deg,#4b1d7b,#16142a) center/cover}
+.ev .bd{padding:12px}.bar{height:7px;background:var(--p2);border-radius:6px;overflow:hidden;margin:8px 0}.bar i{display:block;height:7px;background:var(--v)}
+.bdg{display:inline-block;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:800;background:var(--p2)}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--b);font-size:13px}th{color:var(--m)}
+.row3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin:6px 0}.pv{max-width:300px;border-radius:12px;margin-top:8px}
+.top{display:none}
+@media(max-width:800px){#app{grid-template-columns:1fr}aside{position:static;height:auto}.grid2{grid-template-columns:1fr}aside nav{display:flex;flex-wrap:wrap;gap:4px}aside nav button{width:auto}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script></head>
+<body>
+<div id="auth"><div class="card"><div class="logo">EVENTIA<span>AFRICA</span></div><p class="m">Espace organisateur</p>
+<label>Adresse e-mail</label><input id="em" type="email"><label>Mot de passe</label><input id="pw" type="password">
+<label style="display:flex;gap:6px;align-items:center"><input id="sh" type="checkbox" style="width:auto">Afficher le mot de passe</label>
+<div id="rules" class="m" style="font-size:12px;margin:8px 0"></div><p id="am" style="min-height:18px"></p>
+<button id="li" style="width:100%">Se connecter</button><button id="su" class="g" style="width:100%;margin-top:8px">Créer un compte organisateur</button>
+<p style="text-align:center"><a href="index.html" class="m">← Retour au site public</a></p></div></div>
+<div id="app" class="hid"><aside><div class="logo">EVENTIA<span>AFRICA</span></div><p class="m" id="who" style="word-break:break-all;font-size:12px"></p>
+<nav><button data-v="home">📊 Aperçu</button><button data-v="events">🎫 Mes événements</button><button data-v="new">➕ Nouvel événement</button><button data-v="scan">📷 Contrôle d'entrée</button><button data-v="orders">🧾 Commandes</button></nav>
+<button class="g" id="out" style="margin-top:16px;width:100%">Se déconnecter</button><p><a href="index.html" class="m">← Site public</a></p></aside>
+<main id="main"></main></div>
+<script>
+const U='https://kezskzsnukjecsaormil.supabase.co',K='sb_publishable_HE6EMjUldgLze8EskJtQSA_GbroGbg9';
+const $=s=>document.querySelector(s),esc=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fc=n=>Number(n||0).toLocaleString('fr-FR')+' FCFA',CATS=[['concert','Concert'],['conference','Conférence'],['sport','Sport'],['festival','Festival'],['spectacle','Spectacle'],['culture','Culture'],['autre','Autre']];
+const ST={draft:'Brouillon',published:'Publié',cancelled:'Annulé'};
+let S=null,D={evs:[],st:[]},charts=[];try{S=JSON.parse(sessionStorage.getItem('s')||'null')}catch(e){}
+const save=s=>{S=s;try{s?sessionStorage.setItem('s',JSON.stringify(s)):sessionStorage.removeItem('s')}catch(e){}};
+async function api(p,o={}){const h={apikey:K,'Content-Type':'application/json',...(o.h||{})};if(S)h.Authorization='Bearer '+S.t;
+ const r=await fetch(U+p,{method:o.m||'GET',headers:h,body:o.b});let j=null;try{j=await r.json()}catch(e){}
+ if(r.status===401&&S){save(null);location.reload()}if(!r.ok)throw new Error((j&&(j.message||j.msg||j.error_description))||'Erreur '+r.status);return j}
+// ---- auth ----
+const RULES=[['8 caractères minimum',p=>p.length>=8],['1 majuscule',p=>/[A-Z]/.test(p)],['1 minuscule',p=>/[a-z]/.test(p)],['1 chiffre',p=>/[0-9]/.test(p)]];
+const paint=()=>{const p=$('#pw').value;$('#rules').innerHTML='Pour créer un compte :<br>'+RULES.map(r=>'<span style="color:'+(r[1](p)?'var(--ok)':'')+'">'+(r[1](p)?'✔ ':'• ')+r[0]+'</span>').join('<br>')};
+$('#pw').oninput=paint;paint();$('#sh').onchange=()=>$('#pw').type=$('#sh').checked?'text':'password';
+const am=(t,ok)=>{$('#am').textContent=t;$('#am').style.color=ok?'var(--ok)':'var(--er)'};
+async function auth(path,b){const r=await fetch(U+'/auth/v1/'+path,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify(b)});const j=await r.json();if(!r.ok)throw new Error(j.msg||j.error_description||j.message||'Erreur');return j}
+$('#li').onclick=async()=>{try{am('Connexion…',1);const j=await auth('token?grant_type=password',{email:$('#em').value.trim(),password:$('#pw').value});save({t:j.access_token,uid:j.user.id,email:j.user.email});start()}catch(e){am(e.message)}};
+$('#su').onclick=async()=>{const m=RULES.filter(r=>!r[1]($('#pw').value));if(m.length)return am('Mot de passe trop faible. Il manque : '+m.map(r=>r[0]).join(', ')+'.');
+ try{const j=await auth('signup',{email:$('#em').value.trim(),password:$('#pw').value});if(j.access_token){save({t:j.access_token,uid:j.user.id,email:j.user.email});start()}else am("Compte créé. Confirmez l'e-mail reçu, puis connectez-vous.",1)}catch(e){am(e.message)}};
+$('#out').onclick=()=>{save(null);location.reload()};
+// ---- données ----
+async function load(){const [st,evs]=await Promise.all([api('/rest/v1/rpc/organizer_dashboard',{m:'POST',b:'{}'}),api('/rest/v1/events?select=*&organizer_id=eq.'+S.uid+'&order=event_date.desc')]);
+ const m={};st.forEach(e=>m[e.id]=e);D.evs=evs.map(e=>({...e,s:m[e.id]||{tickets:[],orders:[],revenue:0}}))}
+const sum=(a,f)=>a.reduce((x,y)=>x+Number(f(y)||0),0),sold=e=>sum(e.s.tickets,t=>t.sold),cap=e=>sum(e.s.tickets,t=>t.total),res=e=>sum(e.s.tickets,t=>t.reserved);
+function go(v){document.querySelectorAll('aside nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));charts.forEach(c=>c.destroy());charts=[];({home,events,new:newEv,scan,orders})[v]()}
+document.querySelectorAll('aside nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+async function start(){$('#auth').classList.add('hid');$('#app').classList.remove('hid');$('#who').textContent=S.email;$('#main').innerHTML='<p class="m">Chargement…</p>';try{await load();go('home')}catch(e){$('#main').innerHTML='<p style="color:var(--er)">'+esc(e.message)+'</p>'}}
+// ---- aperçu ----
+function home(){const E=D.evs,rev=sum(E,e=>e.s.revenue),vs=sum(E,sold),cp=sum(E,cap),ent=sum(E,e=>sum(e.s.tickets,t=>t.entered));
+ const orders=E.flatMap(e=>e.s.orders.map(o=>({...o,ev:e.title})));
+ $('#main').innerHTML='<h1>Tableau de bord</h1><p class="m">Vue d\'ensemble de vos ventes</p><div class="kpis">'+
+ [[fc(rev),'Revenus encaissés'],[vs,'Billets vendus'],[cp?Math.round((vs+sum(E,res))*100/cp)+' %':'—','Taux de remplissage'],[ent,'Entrées validées'],[E.filter(e=>e.status==='published').length,'Événements publiés']].map(k=>'<div class="kpi"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>').join('')+
+ '</div><div class="grid2"><div class="card"><b>Revenus des 14 derniers jours</b><canvas id="c1" height="150"></canvas></div><div class="card"><b>Billets vendus par événement</b><canvas id="c2" height="150"></canvas></div></div>'+
+ '<div class="card" style="margin-top:14px"><b>Dernières commandes</b>'+tbl(orders.sort((a,b)=>b.created_at>a.created_at?1:-1).slice(0,8))+'</div>';
+ if(!window.Chart)return;const days=[...Array(14)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-13+i);return d.toISOString().slice(0,10)});
+ const byDay={};orders.filter(o=>o.status==='paid').forEach(o=>{const k=o.created_at.slice(0,10);byDay[k]=(byDay[k]||0)+Number(o.total)});
+ const o1={plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#b9b3ca'}},y:{ticks:{color:'#b9b3ca'},beginAtZero:true}}};
+ charts.push(new Chart($('#c1'),{type:'line',data:{labels:days.map(d=>d.slice(5)),datasets:[{data:days.map(d=>byDay[d]||0),borderColor:'#f5b82e',backgroundColor:'#f5b82e33',fill:true,tension:.3}]},options:o1}));
+ charts.push(new Chart($('#c2'),{type:'bar',data:{labels:E.map(e=>e.title.slice(0,14)),datasets:[{data:E.map(sold),backgroundColor:'#8b35f5'}]},options:o1}))}
+function tbl(o){if(!o.length)return '<p class="m">Aucune commande pour le moment.</p>';return '<div style="overflow-x:auto"><table><tr><th>Référence</th><th>Événement</th><th>Acheteur</th><th>Billets</th><th>Total</th><th>Statut</th><th>Date</th></tr>'+o.map(x=>'<tr><td>'+esc(x.reference)+'</td><td>'+esc(x.ev)+'</td><td>'+esc(x.buyer)+'</td><td>'+x.count+'</td><td>'+fc(x.total)+'</td><td style="color:'+(x.status==='paid'?'var(--ok)':'var(--w)')+'">'+(x.status==='paid'?'payé':'en attente')+'</td><td>'+new Date(x.created_at).toLocaleDateString('fr-FR')+'</td></tr>').join('')+'</table></div>'}
+function orders(){$('#main').innerHTML='<h1>Commandes</h1><div class="card" style="margin-top:12px">'+tbl(D.evs.flatMap(e=>e.s.orders.map(o=>({...o,ev:e.title}))).sort((a,b)=>b.created_at>a.created_at?1:-1))+'</div>'}
+// ---- événements ----
+const okImg=u=>u&&u.startsWith(U+'/storage/v1/object/public/event-images/')&&!/['")\s]/.test(u);
+function events(){$('#main').innerHTML='<h1>Mes événements</h1><div class="grid3" id="g" style="margin-top:14px"></div>';
+ if(!D.evs.length)$('#g').innerHTML='<p class="m">Aucun événement. Créez-en un avec « Nouvel événement ».</p>';
+ D.evs.forEach(e=>{const t=cap(e),p=t?Math.min(100,Math.round((sold(e)+res(e))*100/t)):0,d=document.createElement('div');d.className='ev';
+  d.innerHTML='<div class="im"'+(okImg(e.image_url)?' style="background-image:url(\''+e.image_url+'\')"':'')+'></div><div class="bd"><span class="bdg">'+(ST[e.status]||e.status)+'</span> <span class="bdg">'+esc((CATS.find(c=>c[0]===e.category)||[0,'Autre'])[1])+'</span><h3 style="margin:8px 0 2px">'+esc(e.title)+'</h3><div class="m">'+esc(e.city)+' • '+new Date(e.event_date).toLocaleDateString('fr-FR')+'</div><div class="bar"><i style="width:'+p+'%"></i></div><div class="m">'+sold(e)+' vendus / '+t+' places • '+fc(e.s.revenue)+'</div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"></div></div>';
+  const bx=d.querySelector('.bd>div:last-child'),act=(txt,fn,g)=>{const b=document.createElement('button');b.textContent=txt;if(g)b.className='g';b.onclick=async()=>{b.disabled=true;try{await fn()}catch(x){alert(x.message);b.disabled=false}};bx.appendChild(b)};
+  if(e.status!=='cancelled')act(e.status==='draft'?'Publier':'Brouillon',async()=>{if(e.status==='draft'){if(!e.s.tickets.length)throw new Error("Ajoutez d'abord des billets.");if(new Date(e.event_date)<new Date())throw new Error('La date est passée.')}
+   await api('/rest/v1/events?id=eq.'+e.id,{m:'PATCH',b:JSON.stringify({status:e.status==='draft'?'published':'draft'}),h:{Prefer:'return=minimal'}});await load();events()});
+  const f=document.createElement('input');f.type='file';f.accept='image/*';f.className='hid';f.onchange=async()=>{try{const u=await upload(f.files[0]);await api('/rest/v1/events?id=eq.'+e.id,{m:'PATCH',b:JSON.stringify({image_url:u}),h:{Prefer:'return=minimal'}});await load();events()}catch(x){alert(x.message)}};
+  act('📷 Photo',()=>f.click(),1);d.appendChild(f);$('#g').appendChild(d)})}
+// ---- photo ----
+async function upload(file){if(!file)throw new Error('Aucune image.');if(file.size>12e6)throw new Error('Image trop lourde (12 Mo maximum).');
+ const bmp=await createImageBitmap(file),r=Math.min(1,1280/bmp.width),cv=document.createElement('canvas');cv.width=Math.round(bmp.width*r);cv.height=Math.round(bmp.height*r);cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height);
+ const blob=await new Promise(ok=>cv.toBlob(ok,'image/jpeg',.82)),path=S.uid+'/'+Date.now()+'.jpg';
+ const x=await fetch(U+'/storage/v1/object/event-images/'+path,{method:'POST',headers:{apikey:K,Authorization:'Bearer '+S.t,'Content-Type':'image/jpeg'},body:blob});
+ if(!x.ok){let m='';try{m=(await x.json()).message}catch(e){}throw new Error('Envoi de la photo refusé : '+m)}return U+'/storage/v1/object/public/event-images/'+path}
+// ---- création ----
+function newEv(){$('#main').innerHTML='<h1>Nouvel événement</h1><div class="card" style="max-width:640px;margin-top:12px"><label>Nom *</label><input id="t"><label>Catégorie *</label><select id="c">'+CATS.map(c=>'<option value="'+c[0]+'">'+c[1]+'</option>').join('')+'</select>'+
+ '<label>Date et heure *</label><input id="d" type="datetime-local"><label>Ville *</label><input id="v"><label>Pays *</label><input id="p" value="Cameroun"><label>Lieu (salle, stade…)</label><input id="l"><label>Description</label><textarea id="x" rows="3"></textarea>'+
+ '<label>Photo de l\'événement</label><input id="im" type="file" accept="image/*"><img id="pv" class="pv hid" alt="">'+
+ '<h3>Billets</h3>'+[1,2,3].map(i=>'<div class="row3"><input id="n'+i+'" placeholder="Nom" value="'+['Standard','VIP',''][i-1]+'"><input id="r'+i+'" inputmode="numeric" maxlength="7" placeholder="Prix FCFA"><input id="q'+i+'" inputmode="numeric" maxlength="5" placeholder="Places"></div>').join('')+
+ '<p id="mg" style="min-height:18px"></p><button id="ok" style="width:100%">Créer l\'événement (brouillon)</button></div>';
+ [1,2,3].forEach(i=>['r','q'].forEach(k=>{const el=$('#'+k+i);el.oninput=()=>el.value=el.value.replace(/\D/g,'')}));
+ $('#im').onchange=()=>{const f=$('#im').files[0];if(f){$('#pv').src=URL.createObjectURL(f);$('#pv').classList.remove('hid')}};
+ const mg=(t,ok)=>{$('#mg').textContent=t;$('#mg').style.color=ok?'var(--ok)':'var(--er)'};
+ $('#ok').onclick=async()=>{const t=$('#t').value.trim(),v=$('#v').value.trim(),p=$('#p').value.trim(),d=$('#d').value;if(!t||!v||!p||!d)return mg('Remplissez les champs marqués *.');
+  const tk=[];for(const i of [1,2,3]){const n=$('#n'+i).value.trim(),r=$('#r'+i).value,q=$('#q'+i).value;if(!n&&!r&&!q)continue;if(!n||!(+r>=1)||!(+q>=1))return mg('Billet '+i+' : nom, prix et places (chiffres, minimum 1).');tk.push({name:n,price:+r,quantity_total:+q})}
+  if(!tk.length)return mg('Ajoutez au moins un billet.');$('#ok').disabled=true;
+  try{mg('Enregistrement…',1);let img=null;if($('#im').files[0])img=await upload($('#im').files[0]);
+   const ev=await api('/rest/v1/events',{m:'POST',h:{Prefer:'return=representation'},b:JSON.stringify({organizer_id:S.uid,title:t,category:$('#c').value,city:v,country:p,venue:$('#l').value.trim()||null,description:$('#x').value.trim()||null,image_url:img,event_date:new Date(d).toISOString()})});
+   await api('/rest/v1/ticket_types',{m:'POST',b:JSON.stringify(tk.map(x=>({...x,event_id:ev[0].id})))});await load();events()}catch(e){mg(e.message);$('#ok').disabled=false}}}
+// ---- scan ----
+function scan(){$('#main').innerHTML='<h1>Contrôle d\'entrée</h1><div class="card" style="max-width:520px;margin-top:12px"><video id="vd" playsinline muted class="hid" style="width:100%;border-radius:12px"></video><button id="cm" class="g" style="width:100%;margin:8px 0">Activer la caméra</button><label>Code du billet</label><input id="cd" placeholder="T-XXXXXXXXXXXX"><button id="ck" style="width:100%;margin-top:8px">Vérifier</button><div id="rs" style="margin-top:14px"></div></div>';
+ let stream=null,on=false;const stop=()=>{on=false;stream&&stream.getTracks().forEach(t=>t.stop())};
+ const call=(c,m)=>api('/rest/v1/rpc/check_ticket',{m:'POST',b:JSON.stringify({p_code:c,p_mark:m})}),
+ MAP={valid:['✔ Billet valide','var(--ok)'],validated:['✔ Entrée validée','var(--ok)'],used:['⚠ Déjà utilisé','var(--w)'],unpaid:['✖ Billet non payé','var(--er)'],invalid:['✖ Billet inconnu','var(--er)'],forbidden:['✖ Pas votre événement','var(--er)']};
+ const show=(j,c)=>{const m=MAP[j.status]||['Réponse inattendue','var(--er)'];$('#rs').innerHTML='<h2 style="color:'+m[1]+'">'+m[0]+'</h2>'+(j.event?'<p>'+esc(j.event)+' • '+esc(j.ticket)+' • '+esc(j.buyer)+'</p>':'');
+  if(j.status==='valid'){const b=document.createElement('button');b.style.width='100%';b.textContent="Valider l'entrée";b.onclick=async()=>{try{show(await call(c,true),c)}catch(e){$('#rs').textContent=e.message}};$('#rs').appendChild(b)}};
+ const chk=async c=>{c=c.trim();if(!c)return;try{show(await call(c,false),c)}catch(e){$('#rs').textContent=e.message}};
+ $('#ck').onclick=()=>chk($('#cd').value);
+ $('#cm').onclick=async()=>{if(!('BarcodeDetector'in window))return alert('Caméra non prise en charge ici : saisissez le code à la main.');
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});const v=$('#vd');v.srcObject=stream;v.classList.remove('hid');await v.play();const bd=new BarcodeDetector({formats:['qr_code']});on=true;
+   (async function loop(){if(!on)return;try{const f=await bd.detect(v);if(f.length){on=false;$('#cd').value=f[0].rawValue;await chk(f[0].rawValue);setTimeout(()=>{on=true;loop()},2500);return}}catch(e){}requestAnimationFrame(loop)})()}catch(e){alert('Caméra indisponible.')}};
+ window.addEventListener('hashchange',stop,{once:true})}
+if(S)start();
+</script></body></html>

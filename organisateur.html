@@ -163,4 +163,6 @@ function scan(){$('#main').innerHTML='<h1>Contrôle d\'entrée</h1><div class="c
   try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});const v=$('#vd');v.srcObject=stream;v.classList.remove('hid');await v.play();const bd=new BarcodeDetector({formats:['qr_code']});on=true;
    (async function loop(){if(!on)return;try{const f=await bd.detect(v);if(f.length){on=false;$('#cd').value=f[0].rawValue;await chk(f[0].rawValue);setTimeout(()=>{if(!v.isConnected)return;on=true;loop()},2500);return}}catch(e){}requestAnimationFrame(loop)})()}catch(e){alert('Caméra indisponible.')}}}
 if(S)start();
-</script></body></html>
+</script> 
+<script src="organisateur-plus.js"></script>
+</body></html>

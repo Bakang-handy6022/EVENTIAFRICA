@@ -229,6 +229,7 @@ const SUPABASE_ANON_KEY = 'sb_publishable_HE6EMjUldgLze8EskJtQSA_GbroGbg9'; // c
   function openReal(ev, place, tickets) {
     restore();
     _open(ev.title || 'Événement', place, '');
+    if(window.afficherInfos)window.afficherInfos(ev);
     document.querySelectorAll('#details .ticketrow').forEach((x) => x.classList.add('hidden'));
     const oldIm = document.getElementById('evImage');
     if (oldIm) oldIm.remove();

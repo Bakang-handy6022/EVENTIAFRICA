@@ -188,7 +188,7 @@ button{cursor:pointer;border:0}
    <span class="tag">ÉVÉNEMENT</span>
    <h1 id="eventName">Événement</h1>
    <p class="muted" id="eventPlace"></p>
-   <p>Vivez une expérience inoubliable. Retrouvez ici les informations pratiques et choisissez votre catégorie de billet.</p>
+   <p id="ev-description">Vivez une expérience inoubliable. Retrouvez ici les informations pratiques et choisissez votre catégorie de billet.</p>
    <h3>Choisissez vos billets</h3>
    <div class="ticketrow"><div><b>Standard</b><div class="meta">Accès général</div></div><div class="qty"><span>5 000 FCFA</span><button onclick="changeQty('standard',-1)">−</button><b id="standardQty">0</b><button onclick="changeQty('standard',1)">+</button></div></div>
    <div class="ticketrow"><div><b>VIP</b><div class="meta">Accès privilégié</div></div><div class="qty"><span>15 000 FCFA</span><button onclick="changeQty('vip',-1)">−</button><b id="vipQty">0</b><button onclick="changeQty('vip',1)">+</button></div></div>
@@ -196,7 +196,7 @@ button{cursor:pointer;border:0}
    <h3 id="total">Total : 0 FCFA</h3>
    <button onclick="showCheckout()">Continuer la réservation</button>
   </div>
-  <aside class="panel"><h3>Informations</h3><p class="muted">La date, le lieu exact et les conditions seront confirmés par l'organisateur lors de la publication réelle.</p><span class="tag">DÉMO — PAS DE VENTE RÉELLE</span></aside>
+  <aside class="panel"><h3>Informations</h3><p class="muted" id="ev-infos">La date, le lieu exact et les conditions seront confirmés par l'organisateur lors de la publication réelle.</p><span class="tag" id="ev-badge">PAIEMENT TEST</span></aside>
  </div>
 </section>
 
@@ -287,6 +287,15 @@ function filterEvents(){
   c.style.display=ok?'':'none';if(ok)count++;
  });
  document.getElementById('noResults').classList.toggle('hidden',count>0);
+}
+function afficherInfos(ev){
+ const date=ev.event_date
+  ? new Date(ev.event_date).toLocaleString('fr-FR',{dateStyle:'full',timeStyle:'short',timeZone:'Africa/Douala'})
+  : 'Date à confirmer';
+ document.getElementById('ev-description').textContent=ev.description||'Description à venir.';
+ const infos=document.getElementById('ev-infos');
+ infos.style.whiteSpace='pre-line';
+ infos.textContent=['📅 '+date,'📍 '+[ev.venue,ev.city,ev.country].filter(Boolean).join(', ')].join('\n');
 }
 </script>
 <script src="events15.js"></script>

@@ -32,13 +32,13 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px;bord
 <div id="auth"><div class="card"><div class="logo">EVENTIA<span>AFRICA</span></div><p class="m">Espace organisateur</p>
 <label>Adresse e-mail</label><input id="em" type="email"><label>Mot de passe</label><input id="pw" type="password">
 <label style="display:flex;gap:6px;align-items:center"><input id="sh" type="checkbox" style="width:auto">Afficher le mot de passe</label>
-<div id="rules" class="m" style="font-size:12px;margin:8px 0"></div><p id="am" style="min-height:18px"></p>
+<p id="am" style="min-height:18px"></p>
 <div id="cb" class="hid"><label>Code reçu par e-mail (6 chiffres)</label><input id="co" inputmode="numeric" maxlength="6"><button id="vc" style="width:100%;margin-top:8px">Valider le code</button><button id="rc" class="g" style="width:100%;margin-top:8px">Renvoyer le code</button></div>
-<button id="li" style="width:100%;margin-top:8px">Se connecter</button><button id="su" class="g" style="width:100%;margin-top:8px">Créer un compte organisateur</button>
+<button id="li" style="width:100%;margin-top:8px">Se connecter</button><p style="text-align:center"><a href="#inscription" class="m">Pas encore de compte ? S'inscrire</a></p>
 <div id="wz" class="hid"></div>
 <p style="text-align:center"><a href="index.html" class="m">← Retour au site public</a></p></div></div>
 <div id="app" class="hid"><aside><div class="logo">EVENTIA<span>AFRICA</span></div><p class="m" id="who" style="word-break:break-all;font-size:12px"></p>
-<nav><button data-v="home">📊 Aperçu</button><button data-v="events">🎫 Mes événements</button><button data-v="new">➕ Nouvel événement</button><button data-v="scan">📷 Contrôle d'entrée</button><button data-v="orders">🧾 Commandes</button><button data-v="kyc">🪪 Vérification</button></nav>
+<nav><button data-v="home">Aperçu</button><button data-v="events">Mes événements</button><button data-v="new">Nouvel événement</button><button data-v="scan">Contrôle d'entrée</button><button data-v="orders">Commandes</button><button data-v="kyc">Vérification</button></nav>
 <button class="g" id="out" style="margin-top:16px;width:100%">Se déconnecter</button><p><a href="index.html" class="m">← Site public</a></p></aside>
 <main id="main"></main></div>
 <script>
@@ -53,12 +53,10 @@ async function api(p,o={}){const h={apikey:K,'Content-Type':'application/json',.
  if(r.status===401&&S){save(null);location.reload()}if(!r.ok)throw new Error((j&&(j.message||j.msg||j.error_description))||'Erreur '+r.status);return j}
 // ---- auth ----
 const RULES=[['8 caractères minimum',p=>p.length>=8],['1 majuscule',p=>/[A-Z]/.test(p)],['1 minuscule',p=>/[a-z]/.test(p)],['1 chiffre',p=>/[0-9]/.test(p)]];
-const paint=()=>{const p=$('#pw').value;$('#rules').innerHTML='Pour créer un compte :<br>'+RULES.map(r=>'<span style="color:'+(r[1](p)?'var(--ok)':'')+'">'+(r[1](p)?'✔ ':'• ')+r[0]+'</span>').join('<br>')};
-$('#pw').oninput=paint;paint();$('#sh').onchange=()=>$('#pw').type=$('#sh').checked?'text':'password';
+$('#sh').onchange=()=>$('#pw').type=$('#sh').checked?'text':'password';
 const am=(t,ok)=>{$('#am').textContent=t;$('#am').style.color=ok?'var(--ok)':'var(--er)'};
 async function auth(path,b){const r=await fetch(U+'/auth/v1/'+path,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify(b)});const j=await r.json();if(!r.ok)throw new Error(j.msg||j.error_description||j.message||'Erreur');return j}
 $('#li').onclick=async()=>{try{am('Connexion…',1);const j=await auth('token?grant_type=password',{email:$('#em').value.trim(),password:$('#pw').value});save({t:j.access_token,uid:j.user.id,email:j.user.email});start()}catch(e){am(e.message)}};
-$('#su').onclick=wizard;
 $('#co').oninput=()=>$('#co').value=$('#co').value.replace(/\D/g,'');
 $('#vc').onclick=async()=>{try{const j=await auth('verify',{type:'signup',email:$('#em').value.trim(),token:$('#co').value});save({t:j.access_token,uid:j.user.id,email:j.user.email});start()}catch(e){am(e.message)}};
 $('#rc').onclick=async()=>{try{await auth('resend',{type:'signup',email:$('#em').value.trim()});am('Nouveau code envoyé.',1)}catch(e){am(e.message)}};
@@ -72,7 +70,7 @@ document.querySelectorAll('aside nav button').forEach(b=>b.onclick=()=>go(b.data
 async function start(){$('#auth').classList.add('hid');$('#app').classList.remove('hid');$('#who').textContent=S.email;$('#main').innerHTML='<p class="m">Chargement…</p>';try{await load();K0=await prof();K0?go('home'):kyc()}catch(e){$('#main').innerHTML='<p style="color:var(--er)">'+esc(e.message)+'</p>'}}
 // ---- vérification d'identité ----
 let K0=null;
-const banner=()=>!K0||K0.status==='approved'?'':'<div class="card" style="border-color:var(--w);margin-bottom:12px">🪪 Vérification d\'identité : <b>'+(K0.status==='pending'?'en cours d\'examen':'refusée')+'</b>'+(K0.review_note?' — '+esc(K0.review_note):'')+'<br><span class="m">La publication de vos événements sera possible une fois la vérification approuvée.</span></div>';
+const banner=()=>!K0||K0.status==='approved'?'':'<div class="card" style="border-color:var(--w);margin-bottom:12px">Vérification d\'identité : <b>'+(K0.status==='pending'?'en cours d\'examen':'refusée')+'</b>'+(K0.review_note?' — '+esc(K0.review_note):'')+'<br><span class="m">La publication de vos événements sera possible une fois la vérification approuvée.</span></div>';
 async function prof(){const r=await api('/rest/v1/organizer_profiles?select=status,review_note&user_id=eq.'+S.uid);return r[0]||null}
 async function uploadPriv(file){if(!file)return null;if(file.size>12e6)throw new Error('Photo trop lourde (12 Mo maximum).');
  const bmp=await createImageBitmap(file),r=Math.min(1,1600/bmp.width),cv=document.createElement('canvas');cv.width=Math.round(bmp.width*r);cv.height=Math.round(bmp.height*r);cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height);
@@ -82,7 +80,7 @@ async function uploadPriv(file){if(!file)return null;if(file.size>12e6)throw new
 const ID_HTML='<label>Prénom(s) * (comme sur la pièce)</label><input id="kf"><label>Nom *</label><input id="kl"><label>Date de naissance *</label><input id="kb" type="date"><label>Lieu de naissance *</label><input id="kp">'+
  '<label>Téléphone Mobile Money (9 chiffres) *</label><input id="kt" inputmode="numeric" maxlength="9" placeholder="6XXXXXXXX"><label>Type de pièce *</label><select id="ky"><option value="cni">Carte nationale d\'identité</option><option value="passeport">Passeport</option><option value="permis">Permis de conduire</option></select>'+
  '<label>Numéro de la pièce *</label><input id="kn"><label>Date d\'expiration</label><input id="ke" type="date">'+
- '<label>Photo de la pièce — recto *</label><input id="f1" type="file" accept="image/*"><label>Photo de la pièce — verso</label><input id="f2" type="file" accept="image/*"><label>Selfie en tenant la pièce à côté du visage *</label><input id="f3" type="file" accept="image/*">'+
+ '<label>Photo de la pièce — recto *</label><input id="f1" type="file" accept="image/*" capture="environment"><label>Photo de la pièce — verso</label><input id="f2" type="file" accept="image/*" capture="environment"><label>Selfie en tenant la pièce à côté du visage *</label><input id="f3" type="file" accept="image/*" capture="user">'+
  '<label style="display:flex;gap:8px;align-items:flex-start"><input id="kc" type="checkbox" style="width:auto;margin-top:3px">J\'atteste que ces informations sont exactes et j\'accepte leur traitement pour vérifier mon identité. Mes documents sont stockés de façon privée et ne sont vus que par l\'équipe de vérification.</label>';
 const idInit=r=>{const t=r.querySelector('#kt');t.oninput=()=>t.value=t.value.replace(/\D/g,'')};
 function idRead(r){const g=i=>r.querySelector('#'+i).value.trim(),f=i=>r.querySelector('#'+i).files[0],age=(Date.now()-new Date(g('kb')))/31557600000;
@@ -105,7 +103,7 @@ function wizard(){const card=$('#auth .card'),wz=$('#wz');[...card.children].for
  const msg=(t,ok)=>{const e=wz.querySelector('#wm');e.textContent=t;e.style.color=ok?'var(--ok)':'var(--er)'};
  const s1=()=>{wz.innerHTML=step(1)+'<label>Adresse e-mail *</label><input id="we" type="email"><label>Mot de passe *</label><input id="wp" type="password"><label>Confirmer le mot de passe *</label><input id="wq" type="password"><div id="wr" class="m" style="font-size:12px;margin:8px 0"></div><p id="wm" style="min-height:18px"></p><button id="w1" style="width:100%">Suivant</button><button class="g" id="wb" style="width:100%;margin-top:8px">← J\'ai déjà un compte</button>';
   $('#we').value=W.email||'';const rl=()=>{const p=$('#wp').value;$('#wr').innerHTML='Le mot de passe doit contenir :<br>'+RULES.map(r=>'<span style="color:'+(r[1](p)?'var(--ok)':'')+'">'+(r[1](p)?'✔ ':'• ')+r[0]+'</span>').join('<br>')};$('#wp').oninput=rl;rl();
-  $('#wb').onclick=()=>location.reload();
+  $('#wb').onclick=()=>location.hash='';
   $('#w1').onclick=()=>{const e=$('#we').value.trim(),p=$('#wp').value,miss=RULES.filter(r=>!r[1](p));if(!/^\S+@\S+\.\S+$/.test(e))return msg('Adresse e-mail invalide.');
    if(miss.length)return msg('Mot de passe trop faible. Il manque : '+miss.map(r=>r[0]).join(', ')+'.');if(p!==$('#wq').value)return msg('Les deux mots de passe sont différents.');W.email=e;W.pw=p;s2()}};
  const s2=()=>{wz.innerHTML=step(2)+ID_HTML+'<p id="wm" style="min-height:18px"></p><button id="w2" style="width:100%">Suivant</button><button class="g" id="w2b" style="width:100%;margin-top:8px">← Précédent</button>';idInit(wz);
@@ -144,7 +142,7 @@ function events(){$('#main').innerHTML='<h1>Mes événements</h1><div class="gri
   if(e.status!=='cancelled')act(e.status==='draft'?'Publier':'Brouillon',async()=>{if(e.status==='draft'){if(!e.s.tickets.length)throw new Error("Ajoutez d'abord des billets.");if(new Date(e.event_date)<new Date())throw new Error('La date est passée.')}
    await api('/rest/v1/events?id=eq.'+e.id,{m:'PATCH',b:JSON.stringify({status:e.status==='draft'?'published':'draft'}),h:{Prefer:'return=minimal'}});await load();events()});
   const f=document.createElement('input');f.type='file';f.accept='image/*';f.className='hid';f.onchange=async()=>{try{const u=await upload(f.files[0]);await api('/rest/v1/events?id=eq.'+e.id,{m:'PATCH',b:JSON.stringify({image_url:u}),h:{Prefer:'return=minimal'}});await load();events()}catch(x){alert(x.message)}};
-  act('📷 Photo',()=>f.click(),1);d.appendChild(f);$('#g').appendChild(d)})}
+  act('Photo',()=>f.click(),1);d.appendChild(f);$('#g').appendChild(d)})}
 // ---- photo ----
 async function upload(file){if(!file)throw new Error('Aucune image.');if(file.size>12e6)throw new Error('Image trop lourde (12 Mo maximum).');
  const bmp=await createImageBitmap(file),r=Math.min(1,1280/bmp.width),cv=document.createElement('canvas');cv.width=Math.round(bmp.width*r);cv.height=Math.round(bmp.height*r);cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height);
@@ -179,5 +177,6 @@ function scan(){$('#main').innerHTML='<h1>Contrôle d\'entrée</h1><div class="c
   try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});const v=$('#vd');v.srcObject=stream;v.classList.remove('hid');await v.play();const bd=new BarcodeDetector({formats:['qr_code']});on=true;
    (async function loop(){if(!on)return;try{const f=await bd.detect(v);if(f.length){on=false;$('#cd').value=f[0].rawValue;await chk(f[0].rawValue);setTimeout(()=>{on=true;loop()},2500);return}}catch(e){}requestAnimationFrame(loop)})()}catch(e){alert('Caméra indisponible.')}};
  window.addEventListener('hashchange',stop,{once:true})}
-if(S)start();
+if(S)start();else if(location.hash==='#inscription')wizard();
+window.onhashchange=()=>{if(!S)location.reload()};
 </script></body></html>

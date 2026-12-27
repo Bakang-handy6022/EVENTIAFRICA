@@ -18,36 +18,26 @@ aside nav button.on{background:var(--p2);color:#fff;border-left:3px solid var(--
 main{padding:20px;max-width:1100px;width:100%}h1{margin:0 0 4px;font-size:22px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
 .kpi{background:var(--p);border:1px solid var(--b);border-radius:14px;padding:14px}.kpi b{display:block;font-size:22px}.kpi span{color:var(--m);font-size:12px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 .ev{background:var(--p);border:1px solid var(--b);border-radius:14px;overflow:hidden}.ev .im{height:130px;background:linear-gradient(135deg,#4b1d7b,#16142a) center/cover}
 .ev .bd{padding:12px}.bar{height:7px;background:var(--p2);border-radius:6px;overflow:hidden;margin:8px 0}.bar i{display:block;height:7px;background:var(--v)}
 .bdg{display:inline-block;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:800;background:var(--p2)}
 table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--b);font-size:13px}th{color:var(--m)}
 .row3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin:6px 0}.pv{max-width:300px;border-radius:12px;margin-top:8px}
 .top{display:none}
-/* style moderne */
-body{background:radial-gradient(circle at 100% 0,#2a1552,var(--bg) 55%) fixed}
-.card,.ev{border-radius:20px;box-shadow:0 12px 32px #0005}
-.kpi{border-radius:18px;background:linear-gradient(145deg,var(--p2),var(--p))}
-.kpi:first-child{grid-column:1/-1;padding:22px;border:0;background:linear-gradient(120deg,#8b35f5,#4b1d9e)}
-.kpi:first-child b{font-size:34px}.kpi:first-child span{color:#fff}
-.pie{position:relative;height:270px;margin-top:10px}
-button,input,select,textarea{border-radius:12px}
-:focus-visible{outline:2px solid var(--g);outline-offset:2px}
-@media(max-width:800px){#app{display:block}aside{position:static;height:auto}.grid2{grid-template-columns:1fr}
-aside nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}aside nav button{width:auto;flex:none;white-space:nowrap}}
+@media(max-width:800px){#app{grid-template-columns:1fr}aside{position:static;height:auto}.grid2{grid-template-columns:1fr}aside nav{display:flex;flex-wrap:wrap;gap:4px}aside nav button{width:auto}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script></head>
 <body>
 <div id="auth"><div class="card"><div class="logo">EVENTIA<span>AFRICA</span></div><p class="m">Espace organisateur</p>
-<div id="inf" class="hid"><label for="s_nom">Nom *</label><input id="s_nom" type="text" autocomplete="family-name" maxlength="60"><label for="s_prenom">Prénom *</label><input id="s_prenom" type="text" autocomplete="given-name" maxlength="60"><label for="s_telephone">Numéro de téléphone *</label><input id="s_telephone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="15" placeholder="2376XXXXXXXX"><label for="s_nationalite">Nationalité *</label><input id="s_nationalite" type="text" autocomplete="off" maxlength="60"></div><label>Adresse e-mail</label><input id="em" type="email"><label>Mot de passe</label><input id="pw" type="password">
+<label>Adresse e-mail</label><input id="em" type="email"><label>Mot de passe</label><input id="pw" type="password">
 <label style="display:flex;gap:6px;align-items:center"><input id="sh" type="checkbox" style="width:auto">Afficher le mot de passe</label>
-<div id="rules" class="m hid" style="font-size:12px;margin:8px 0"></div><p id="am" style="min-height:18px"></p>
-<button id="li" style="width:100%">Se connecter</button><button id="su" class="g" style="width:100%;margin-top:8px">Créer un compte organisateur</button>
-<div id="vf" class="hid"><label for="code">Code reçu par e-mail</label><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10"><button id="vc" style="width:100%;margin-top:8px">Confirmer le code</button><button id="rc" class="g" style="width:100%;margin-top:8px">Renvoyer le code</button></div>
+<div id="rules" class="m" style="font-size:12px;margin:8px 0"></div><p id="am" style="min-height:18px"></p>
+<div id="cb" class="hid"><label>Code reçu par e-mail (6 chiffres)</label><input id="co" inputmode="numeric" maxlength="6"><button id="vc" style="width:100%;margin-top:8px">Valider le code</button><button id="rc" class="g" style="width:100%;margin-top:8px">Renvoyer le code</button></div>
+<button id="li" style="width:100%;margin-top:8px">Se connecter</button><button id="su" class="g" style="width:100%;margin-top:8px">Créer un compte organisateur</button>
 <p style="text-align:center"><a href="index.html" class="m">← Retour au site public</a></p></div></div>
 <div id="app" class="hid"><aside><div class="logo">EVENTIA<span>AFRICA</span></div><p class="m" id="who" style="word-break:break-all;font-size:12px"></p>
-<nav><button data-v="home">📊 Aperçu</button><button data-v="events">🎫 Mes événements</button><button data-v="new">➕ Nouvel événement</button><button data-v="scan">📷 Contrôle d'entrée</button><button data-v="orders">🧾 Commandes</button></nav>
+<nav><button data-v="home">📊 Aperçu</button><button data-v="events">🎫 Mes événements</button><button data-v="new">➕ Nouvel événement</button><button data-v="scan">📷 Contrôle d'entrée</button><button data-v="orders">🧾 Commandes</button><button data-v="kyc">🪪 Vérification</button></nav>
 <button class="g" id="out" style="margin-top:16px;width:100%">Se déconnecter</button><p><a href="index.html" class="m">← Site public</a></p></aside>
 <main id="main"></main></div>
 <script>
@@ -55,7 +45,7 @@ const U='https://kezskzsnukjecsaormil.supabase.co',K='sb_publishable_HE6EMjUldgL
 const $=s=>document.querySelector(s),esc=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fc=n=>Number(n||0).toLocaleString('fr-FR')+' FCFA',CATS=[['concert','Concert'],['conference','Conférence'],['sport','Sport'],['festival','Festival'],['spectacle','Spectacle'],['culture','Culture'],['autre','Autre']];
 const ST={draft:'Brouillon',published:'Publié',cancelled:'Annulé'};
-let S=null,profilOK=false,D={evs:[],st:[]},charts=[],stopCam=()=>{};try{S=JSON.parse(sessionStorage.getItem('s')||'null')}catch(e){}
+let S=null,D={evs:[],st:[]},charts=[];try{S=JSON.parse(sessionStorage.getItem('s')||'null')}catch(e){}
 const save=s=>{S=s;try{s?sessionStorage.setItem('s',JSON.stringify(s)):sessionStorage.removeItem('s')}catch(e){}};
 async function api(p,o={}){const h={apikey:K,'Content-Type':'application/json',...(o.h||{})};if(S)h.Authorization='Bearer '+S.t;
  const r=await fetch(U+p,{method:o.m||'GET',headers:h,body:o.b});let j=null;try{j=await r.json()}catch(e){}
@@ -66,56 +56,59 @@ const paint=()=>{const p=$('#pw').value;$('#rules').innerHTML='Pour créer un co
 $('#pw').oninput=paint;paint();$('#sh').onchange=()=>$('#pw').type=$('#sh').checked?'text':'password';
 const am=(t,ok)=>{$('#am').textContent=t;$('#am').style.color=ok?'var(--ok)':'var(--er)'};
 async function auth(path,b){const r=await fetch(U+'/auth/v1/'+path,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify(b)});const j=await r.json();if(!r.ok)throw new Error(j.msg||j.error_description||j.message||'Erreur');return j}
-$('#li').onclick=async()=>{try{am('Connexion…',1);const j=await auth('token?grant_type=password',{email:$('#em').value.trim(),password:$('#pw').value});save({t:j.access_token,uid:j.user.id,email:j.user.email});start()}catch(e){if(/not confirmed/i.test(e.message))attente($('#em').value.trim());else am(e.message)}};
-let creation=false;
-function mode(c){creation=c;$('#inf').classList.toggle('hid',!c);$('#rules').classList.toggle('hid',!c);$('#li').textContent=c?'Créer mon compte':'Se connecter';$('#su').textContent=c?"J'ai déjà un compte":'Créer un compte organisateur';am('')}
-const connexion=$('#li').onclick;
-$('#li').onclick=()=>creation?creer():connexion();
-$('#su').onclick=()=>mode(!creation);
-async function creer(){const d={};['nom','prenom','telephone','nationalite'].forEach(k=>d[k]=$('#s_'+k).value.trim());
- if(!d.nom||!d.prenom||!d.telephone||!d.nationalite||!$('#em').value.trim())return am('Remplissez tous les champs.');
- d.telephone=d.telephone.replace(/[\s.()-]/g,'');if(!/^\+?\d{8,15}$/.test(d.telephone))return am('Numéro de téléphone invalide.');
- const m=RULES.filter(r=>!r[1]($('#pw').value));if(m.length)return am('Mot de passe trop faible. Il manque : '+m.map(r=>r[0]).join(', ')+'.');
- d.display_name=d.nom+' '+d.prenom;
- try{am('Création…',1);const j=await auth('signup',{email:$('#em').value.trim(),password:$('#pw').value,data:d});if(j.access_token){save({t:j.access_token,uid:j.user.id,email:j.user.email});start()}else{mode(false);attente($('#em').value.trim())}}catch(e){am(e.message)}};
+$('#li').onclick=async()=>{try{am('Connexion…',1);const j=await auth('token?grant_type=password',{email:$('#em').value.trim(),password:$('#pw').value});save({t:j.access_token,uid:j.user.id,email:j.user.email});start()}catch(e){am(e.message)}};
+$('#su').onclick=async()=>{const m=RULES.filter(r=>!r[1]($('#pw').value));if(m.length)return am('Mot de passe trop faible. Il manque : '+m.map(r=>r[0]).join(', ')+'.');
+ try{const j=await auth('signup',{email:$('#em').value.trim(),password:$('#pw').value});if(j.access_token){save({t:j.access_token,uid:j.user.id,email:j.user.email});start()}else{$('#cb').classList.remove('hid');am("Un code à 6 chiffres vient d'être envoyé à votre adresse e-mail.",1)}}catch(e){am(e.message)}};
+$('#co').oninput=()=>$('#co').value=$('#co').value.replace(/\D/g,'');
+$('#vc').onclick=async()=>{try{const j=await auth('verify',{type:'signup',email:$('#em').value.trim(),token:$('#co').value});save({t:j.access_token,uid:j.user.id,email:j.user.email});start()}catch(e){am(e.message)}};
+$('#rc').onclick=async()=>{try{await auth('resend',{type:'signup',email:$('#em').value.trim()});am('Nouveau code envoyé.',1)}catch(e){am(e.message)}};
 $('#out').onclick=()=>{save(null);location.reload()};
-let aConfirmer='';
-function attente(e){aConfirmer=e;$('#vf').classList.remove('hid');am('Saisissez le code envoyé à '+e+' (regardez aussi les spams).',1)}
-$('#vc').onclick=async()=>{const c=$('#code').value.replace(/\D/g,'');if(c.length<6)return am('Saisissez le code complet.');
- try{am('Vérification…',1);const j=await auth('verify',{type:'email',email:aConfirmer,token:c});save({t:j.access_token,uid:j.user.id,email:j.user.email});start()}catch(e){am('Code incorrect ou expiré.')}};
-$('#rc').onclick=async()=>{try{await auth('resend',{type:'signup',email:aConfirmer});am('Nouveau code envoyé.',1)}catch(e){am('Patientez une minute avant de réessayer.')}};
-document.addEventListener('input',e=>{if(['s_telephone','telephone','code'].includes(e.target.id))e.target.value=e.target.value.replace(/\D/g,'')});
 // ---- données ----
 async function load(){const [st,evs]=await Promise.all([api('/rest/v1/rpc/organizer_dashboard',{m:'POST',b:'{}'}),api('/rest/v1/events?select=*&organizer_id=eq.'+S.uid+'&order=event_date.desc')]);
  const m={};st.forEach(e=>m[e.id]=e);D.evs=evs.map(e=>({...e,s:m[e.id]||{tickets:[],orders:[],revenue:0}}))}
 const sum=(a,f)=>a.reduce((x,y)=>x+Number(f(y)||0),0),sold=e=>sum(e.s.tickets,t=>t.sold),cap=e=>sum(e.s.tickets,t=>t.total),res=e=>sum(e.s.tickets,t=>t.reserved);
-function go(v){if(!profilOK)return;stopCam();document.querySelectorAll('aside nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));charts.forEach(c=>c.destroy());charts=[];({home,events,new:newEv,scan,orders})[v]()}
+function go(v){document.querySelectorAll('aside nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));charts.forEach(c=>c.destroy());charts=[];({home,events,new:newEv,scan,orders,kyc})[v]()}
 document.querySelectorAll('aside nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
-async function start(){$('#auth').classList.add('hid');$('#app').classList.remove('hid');$('#who').textContent=S.email;$('#main').innerHTML='<p class="m">Chargement…</p>';
- try{const u=await api('/auth/v1/user'),p=u.user_metadata||{};if(!(p.nom&&p.prenom&&p.telephone&&p.nationalite))return profil(p);await dashboard(p)}catch(e){$('#main').innerHTML='<p style="color:var(--er)">'+esc(e.message)+'</p>'}}
-async function dashboard(p){profilOK=true;$('#who').textContent=p.nom+' '+p.prenom;await load();go('home')}
-function profil(p){$('#main').innerHTML='<h1>Complétez votre profil</h1><p class="m">Ces informations sont obligatoires pour gérer vos événements.</p><form id="pf" class="card" style="max-width:480px">'+
- [['nom','Nom','family-name','text'],['prenom','Prénom','given-name','text'],['telephone','Numéro de téléphone','tel','tel'],['nationalite','Nationalité','off','text']].map(f=>'<label for="'+f[0]+'">'+f[1]+' *</label><input id="'+f[0]+'" type="'+f[3]+'" autocomplete="'+f[2]+'" maxlength="60" required value="'+esc(p[f[0]])+'">').join('')+
- '<p id="mp" style="min-height:18px;color:var(--er)"></p><button style="width:100%">Enregistrer</button></form>';
- const t=$('#telephone');t.placeholder='2376XXXXXXXX';t.inputMode='numeric';t.maxLength=15;t.value=t.value.replace(/\D/g,'');
- $('#pf').onsubmit=async ev=>{ev.preventDefault();const d={};['nom','prenom','telephone','nationalite'].forEach(k=>d[k]=$('#'+k).value.trim());
-  if(!d.nom||!d.prenom||!d.nationalite)return $('#mp').textContent='Remplissez tous les champs.';
-  d.telephone=d.telephone.replace(/[\s.()-]/g,'');if(!/^\+?\d{8,15}$/.test(d.telephone))return $('#mp').textContent='Numéro de téléphone invalide.';
-  d.display_name=d.nom+' '+d.prenom;
-  const b=$('#pf button');b.disabled=true;try{await api('/auth/v1/user',{m:'PUT',b:JSON.stringify({data:d})});await dashboard(d)}catch(e){$('#mp').textContent=e.message;b.disabled=false}}}
+async function start(){$('#auth').classList.add('hid');$('#app').classList.remove('hid');$('#who').textContent=S.email;$('#main').innerHTML='<p class="m">Chargement…</p>';try{await load();K0=await prof();K0?go('home'):kyc()}catch(e){$('#main').innerHTML='<p style="color:var(--er)">'+esc(e.message)+'</p>'}}
+// ---- vérification d'identité ----
+let K0=null;
+const banner=()=>!K0||K0.status==='approved'?'':'<div class="card" style="border-color:var(--w);margin-bottom:12px">🪪 Vérification d\'identité : <b>'+(K0.status==='pending'?'en cours d\'examen':'refusée')+'</b>'+(K0.review_note?' — '+esc(K0.review_note):'')+'<br><span class="m">La publication de vos événements sera possible une fois la vérification approuvée.</span></div>';
+async function prof(){const r=await api('/rest/v1/organizer_profiles?select=status,review_note&user_id=eq.'+S.uid);return r[0]||null}
+async function uploadPriv(file){if(!file)return null;if(file.size>12e6)throw new Error('Photo trop lourde (12 Mo maximum).');
+ const bmp=await createImageBitmap(file),r=Math.min(1,1600/bmp.width),cv=document.createElement('canvas');cv.width=Math.round(bmp.width*r);cv.height=Math.round(bmp.height*r);cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height);
+ const blob=await new Promise(ok=>cv.toBlob(ok,'image/jpeg',.85)),path=S.uid+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.jpg';
+ const x=await fetch(U+'/storage/v1/object/kyc-docs/'+path,{method:'POST',headers:{apikey:K,Authorization:'Bearer '+S.t,'Content-Type':'image/jpeg'},body:blob});
+ if(!x.ok)throw new Error("Envoi d'une photo refusé.");return path}
+function kyc(){if(K0){$('#main').innerHTML='<h1>Vérification d\'identité</h1><div class="card" style="max-width:560px;margin-top:12px">'+(K0.status==='approved'?'<h2 style="color:var(--ok)">✔ Identité vérifiée</h2><p>Vous pouvez publier vos événements.</p>':banner()+'<p class="m">Notre équipe compare vos informations avec votre pièce d\'identité. Vous serez prévenu une fois la décision prise.</p>')+'</div>';return}
+ $('#main').innerHTML='<h1>Vérification d\'identité</h1><p class="m">Obligatoire pour publier des événements et recevoir des paiements.</p><div class="card" style="max-width:640px;margin-top:12px">'+
+ '<label>Prénom(s) * (comme sur la pièce)</label><input id="kf"><label>Nom *</label><input id="kl"><label>Date de naissance *</label><input id="kb" type="date"><label>Lieu de naissance *</label><input id="kp">'+
+ '<label>Téléphone Mobile Money (9 chiffres) *</label><input id="kt" inputmode="numeric" maxlength="9" placeholder="6XXXXXXXX"><label>Type de pièce *</label><select id="ky"><option value="cni">Carte nationale d\'identité</option><option value="passeport">Passeport</option><option value="permis">Permis de conduire</option></select>'+
+ '<label>Numéro de la pièce *</label><input id="kn"><label>Date d\'expiration</label><input id="ke" type="date">'+
+ '<label>Photo de la pièce — recto *</label><input id="f1" type="file" accept="image/*"><label>Photo de la pièce — verso</label><input id="f2" type="file" accept="image/*"><label>Selfie en tenant la pièce à côté du visage *</label><input id="f3" type="file" accept="image/*">'+
+ '<label style="display:flex;gap:8px;align-items:flex-start"><input id="kc" type="checkbox" style="width:auto;margin-top:3px">J\'atteste que ces informations sont exactes et j\'accepte leur traitement pour vérifier mon identité. Mes documents sont stockés de façon privée et ne sont vus que par l\'équipe de vérification.</label>'+
+ '<p id="km" style="min-height:18px"></p><button id="ks" style="width:100%">Envoyer pour vérification</button></div>';
+ $('#kt').oninput=()=>$('#kt').value=$('#kt').value.replace(/\D/g,'');
+ const m=(t,ok)=>{$('#km').textContent=t;$('#km').style.color=ok?'var(--ok)':'var(--er)'};
+ $('#ks').onclick=async()=>{const g=i=>$('#'+i).value.trim(),age=(Date.now()-new Date(g('kb')))/31557600000;
+  if(!g('kf')||!g('kl')||!g('kb')||!g('kp')||!g('kn'))return m('Remplissez les champs marqués *.');
+  if(!(age>=18))return m('Vous devez avoir 18 ans ou plus.');if(!/^6\d{8}$/.test(g('kt')))return m('Téléphone : 9 chiffres commençant par 6.');
+  if(g('kn').length<5)return m('Numéro de pièce trop court.');if(g('ke')&&new Date(g('ke'))<new Date())return m('Cette pièce est expirée.');
+  if(!$('#f1').files[0]||!$('#f3').files[0])return m('Ajoutez la photo recto et le selfie avec la pièce.');if(!$('#kc').checked)return m('Veuillez cocher la case de consentement.');
+  $('#ks').disabled=true;try{m('Envoi sécurisé des photos…',1);const d1=await uploadPriv($('#f1').files[0]),d2=await uploadPriv($('#f2').files[0]),d3=await uploadPriv($('#f3').files[0]);
+   await api('/rest/v1/organizer_profiles',{m:'POST',h:{Prefer:'return=minimal'},b:JSON.stringify({user_id:S.uid,first_name:g('kf'),last_name:g('kl'),birth_date:g('kb'),birth_place:g('kp'),phone:g('kt'),id_type:g('ky'),id_number:g('kn'),id_expiry:g('ke')||null,doc_front:d1,doc_back:d2,selfie:d3})});
+   K0={status:'pending'};go('home')}catch(e){m(e.message);$('#ks').disabled=false}}}
 // ---- aperçu ----
-function pie(id,labels,data,fmt){const has=data.some(v=>v>0),col=['#8b35f5','#f5b82e','#7be0a0','#ff6b9a','#4cc9f0','#ffb86b','#c9a2ff'];
- charts.push(new Chart($(id),{type:'doughnut',data:{labels:has?labels:['Aucune vente'],datasets:[{data:has?data:[1],backgroundColor:has?col:['#2d2848'],borderColor:'#16142a',borderWidth:has?3:0}]},
-  options:{maintainAspectRatio:false,cutout:'66%',plugins:{legend:{position:'bottom',labels:{color:'#b9b3ca',usePointStyle:true}},tooltip:{enabled:has,callbacks:{label:c=>' '+c.label+' : '+fmt(c.raw)}}}}}))}
 function home(){const E=D.evs,rev=sum(E,e=>e.s.revenue),vs=sum(E,sold),cp=sum(E,cap),ent=sum(E,e=>sum(e.s.tickets,t=>t.entered));
  const orders=E.flatMap(e=>e.s.orders.map(o=>({...o,ev:e.title})));
- $('#main').innerHTML='<h1>Tableau de bord</h1><p class="m">Vue d\'ensemble de vos ventes</p><div class="kpis">'+
+ $('#main').innerHTML=banner()+'<h1>Tableau de bord</h1><p class="m">Vue d\'ensemble de vos ventes</p><div class="kpis">'+
  [[fc(rev),'Revenus encaissés'],[vs,'Billets vendus'],[cp?Math.round((vs+sum(E,res))*100/cp)+' %':'—','Taux de remplissage'],[ent,'Entrées validées'],[E.filter(e=>e.status==='published').length,'Événements publiés']].map(k=>'<div class="kpi"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>').join('')+
- '</div><div class="grid2"><div class="card"><b>Revenus par événement</b><div class="pie"><canvas id="c1"></canvas></div></div><div class="card"><b>Billets vendus par événement</b><div class="pie"><canvas id="c2"></canvas></div></div></div>'+
+ '</div><div class="grid2"><div class="card"><b>Revenus des 14 derniers jours</b><canvas id="c1" height="150"></canvas></div><div class="card"><b>Billets vendus par événement</b><canvas id="c2" height="150"></canvas></div></div>'+
  '<div class="card" style="margin-top:14px"><b>Dernières commandes</b>'+tbl(orders.sort((a,b)=>b.created_at>a.created_at?1:-1).slice(0,8))+'</div>';
- if(!window.Chart)return;const names=E.map(e=>e.title.slice(0,18));
- pie('#c1',names,E.map(e=>Number(e.s.revenue||0)),fc);
- pie('#c2',names,E.map(sold),n=>n+' billet(s)')}
+ if(!window.Chart)return;const days=[...Array(14)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-13+i);return d.toISOString().slice(0,10)});
+ const byDay={};orders.filter(o=>o.status==='paid').forEach(o=>{const k=o.created_at.slice(0,10);byDay[k]=(byDay[k]||0)+Number(o.total)});
+ const o1={plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#b9b3ca'}},y:{ticks:{color:'#b9b3ca'},beginAtZero:true}}};
+ charts.push(new Chart($('#c1'),{type:'line',data:{labels:days.map(d=>d.slice(5)),datasets:[{data:days.map(d=>byDay[d]||0),borderColor:'#f5b82e',backgroundColor:'#f5b82e33',fill:true,tension:.3}]},options:o1}));
+ charts.push(new Chart($('#c2'),{type:'bar',data:{labels:E.map(e=>e.title.slice(0,14)),datasets:[{data:E.map(sold),backgroundColor:'#8b35f5'}]},options:o1}))}
 function tbl(o){if(!o.length)return '<p class="m">Aucune commande pour le moment.</p>';return '<div style="overflow-x:auto"><table><tr><th>Référence</th><th>Événement</th><th>Acheteur</th><th>Billets</th><th>Total</th><th>Statut</th><th>Date</th></tr>'+o.map(x=>'<tr><td>'+esc(x.reference)+'</td><td>'+esc(x.ev)+'</td><td>'+esc(x.buyer)+'</td><td>'+x.count+'</td><td>'+fc(x.total)+'</td><td style="color:'+(x.status==='paid'?'var(--ok)':'var(--w)')+'">'+(x.status==='paid'?'payé':'en attente')+'</td><td>'+new Date(x.created_at).toLocaleDateString('fr-FR')+'</td></tr>').join('')+'</table></div>'}
 function orders(){$('#main').innerHTML='<h1>Commandes</h1><div class="card" style="margin-top:12px">'+tbl(D.evs.flatMap(e=>e.s.orders.map(o=>({...o,ev:e.title}))).sort((a,b)=>b.created_at>a.created_at?1:-1))+'</div>'}
 // ---- événements ----
@@ -152,7 +145,7 @@ function newEv(){$('#main').innerHTML='<h1>Nouvel événement</h1><div class="ca
    await api('/rest/v1/ticket_types',{m:'POST',b:JSON.stringify(tk.map(x=>({...x,event_id:ev[0].id})))});await load();events()}catch(e){mg(e.message);$('#ok').disabled=false}}}
 // ---- scan ----
 function scan(){$('#main').innerHTML='<h1>Contrôle d\'entrée</h1><div class="card" style="max-width:520px;margin-top:12px"><video id="vd" playsinline muted class="hid" style="width:100%;border-radius:12px"></video><button id="cm" class="g" style="width:100%;margin:8px 0">Activer la caméra</button><label>Code du billet</label><input id="cd" placeholder="T-XXXXXXXXXXXX"><button id="ck" style="width:100%;margin-top:8px">Vérifier</button><div id="rs" style="margin-top:14px"></div></div>';
- let stream=null,on=false;const stop=()=>{on=false;stream&&stream.getTracks().forEach(t=>t.stop())};stopCam=stop;
+ let stream=null,on=false;const stop=()=>{on=false;stream&&stream.getTracks().forEach(t=>t.stop())};
  const call=(c,m)=>api('/rest/v1/rpc/check_ticket',{m:'POST',b:JSON.stringify({p_code:c,p_mark:m})}),
  MAP={valid:['✔ Billet valide','var(--ok)'],validated:['✔ Entrée validée','var(--ok)'],used:['⚠ Déjà utilisé','var(--w)'],unpaid:['✖ Billet non payé','var(--er)'],invalid:['✖ Billet inconnu','var(--er)'],forbidden:['✖ Pas votre événement','var(--er)']};
  const show=(j,c)=>{const m=MAP[j.status]||['Réponse inattendue','var(--er)'];$('#rs').innerHTML='<h2 style="color:'+m[1]+'">'+m[0]+'</h2>'+(j.event?'<p>'+esc(j.event)+' • '+esc(j.ticket)+' • '+esc(j.buyer)+'</p>':'');
@@ -161,8 +154,7 @@ function scan(){$('#main').innerHTML='<h1>Contrôle d\'entrée</h1><div class="c
  $('#ck').onclick=()=>chk($('#cd').value);
  $('#cm').onclick=async()=>{if(!('BarcodeDetector'in window))return alert('Caméra non prise en charge ici : saisissez le code à la main.');
   try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});const v=$('#vd');v.srcObject=stream;v.classList.remove('hid');await v.play();const bd=new BarcodeDetector({formats:['qr_code']});on=true;
-   (async function loop(){if(!on)return;try{const f=await bd.detect(v);if(f.length){on=false;$('#cd').value=f[0].rawValue;await chk(f[0].rawValue);setTimeout(()=>{if(!v.isConnected)return;on=true;loop()},2500);return}}catch(e){}requestAnimationFrame(loop)})()}catch(e){alert('Caméra indisponible.')}}}
+   (async function loop(){if(!on)return;try{const f=await bd.detect(v);if(f.length){on=false;$('#cd').value=f[0].rawValue;await chk(f[0].rawValue);setTimeout(()=>{on=true;loop()},2500);return}}catch(e){}requestAnimationFrame(loop)})()}catch(e){alert('Caméra indisponible.')}};
+ window.addEventListener('hashchange',stop,{once:true})}
 if(S)start();
-</script> 
-<script src="organisateur-plus.js"></script>
-</body></html>
+</script></body></html>

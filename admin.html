@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src https:; connect-src https://kezskzsnukjecsaormil.supabase.co; base-uri 'self'; form-action 'self'">
+<title>EVENTIAFRICA — Administration</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:16px;background:#0b0a16;color:#fff;font:14px/1.5 system-ui,Arial,sans-serif}
+main{max-width:900px;margin:auto}.card{background:#16142a;border:1px solid #2d2848;border-radius:14px;padding:16px;margin:12px 0}
+input{width:100%;margin:4px 0;padding:10px;border-radius:10px;border:1px solid #403456;background:#0d0b19;color:#fff;font:inherit}
+button{padding:10px 16px;border:0;border-radius:10px;background:#8b35f5;color:#fff;font:700 14px system-ui;cursor:pointer;margin:4px 4px 0 0}button.no{background:#9b2c3c}
+.ph{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}.ph img{width:100%;border-radius:10px}.hid{display:none}#msg{color:#ffb86b}
+</style></head><body><main>
+<h1>Vérifications d'identité</h1><p id="msg"></p>
+<div id="auth" class="card"><input id="em" type="email" placeholder="Adresse e-mail"><input id="pw" type="password" placeholder="Mot de passe"><button id="li">Se connecter</button></div>
+<div id="app" class="hid"><button id="rl">Actualiser</button><button id="out" class="no">Se déconnecter</button><div id="list"></div></div>
+</main>
+<script>
+const U='https://kezskzsnukjecsaormil.supabase.co',K='sb_publishable_HE6EMjUldgLze8EskJtQSA_GbroGbg9';
+const $=s=>document.querySelector(s),msg=t=>$('#msg').textContent=t;
+let T=null;try{T=sessionStorage.getItem('a')}catch(e){}
+async function api(p,o={}){const r=await fetch(U+p,{method:o.m||'GET',headers:{apikey:K,'Content-Type':'application/json',...(T?{Authorization:'Bearer '+T}:{}),...o.h},body:o.b&&JSON.stringify(o.b)});
+ const j=await r.json().catch(()=>null);if(r.status===401&&T)logout();if(!r.ok)throw new Error((j&&(j.message||j.msg||j.error_description))||'Erreur '+r.status);return j}
+function logout(){try{sessionStorage.removeItem('a')}catch(e){}location.reload()}
+const el=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e};
+async function photo(path,label,box){if(!path)return;const fig=el('div',label);box.appendChild(fig);
+ try{const j=await api('/storage/v1/object/sign/kyc-docs/'+path,{m:'POST',b:{expiresIn:600}}),a=el('a'),i=el('img');
+  a.href=i.src=U+'/storage/v1'+j.signedURL;a.target='_blank';a.rel='noopener';i.alt=label;a.appendChild(i);fig.appendChild(a)}catch(e){fig.appendChild(el('p','Photo inaccessible : '+e.message))}}
+function card(p){const c=el('div','','card');c.appendChild(el('h2',p.first_name+' '+p.last_name));
+ [['Né(e) le',p.birth_date],['À',p.birth_place],['Téléphone',p.phone],['Pièce',p.id_type],['Numéro',p.id_number],['Expire le',p.id_expiry||'non renseigné']].forEach(x=>c.appendChild(el('div',x[0]+' : '+x[1])));
+ const ph=el('div','','ph');c.appendChild(ph);photo(p.doc_front,'Recto',ph);photo(p.doc_back,'Verso',ph);photo(p.selfie,'Selfie',ph);
+ const checks=el('p','À comparer : nom, date et lieu de naissance, numéro, expiration, et visage du selfie avec celui de la pièce.');c.appendChild(checks);
+ const note=el('input');note.placeholder='Motif (obligatoire pour un refus)';c.appendChild(note);
+ const act=(label,status,cls)=>{const b=el('button',label,cls);b.onclick=async()=>{const n=note.value.trim();if(status!=='approved'&&!n)return msg('Indiquez le motif du refus.');b.disabled=true;
+   try{const r=await api('/rest/v1/organizer_profiles?user_id=eq.'+p.user_id+'&status=eq.pending',{m:'PATCH',h:{Prefer:'return=representation'},b:{status,review_note:status==='approved'?null:n}});
+    if(!r.length)throw new Error('Aucune ligne modifiée.');msg('Décision enregistrée.');load()}catch(e){msg(e.message);b.disabled=false}};c.appendChild(b)};
+ act('Approuver','approved');act('Refuser','rejected','no');return c}
+async function load(){try{if(await api('/rest/v1/rpc/is_admin',{m:'POST',b:{}})!==true)throw new Error("Ce compte n'est pas administrateur.");
+  $('#auth').className='hid';$('#app').className='';
+  const r=await api('/rest/v1/organizer_profiles?select=*&status=eq.pending'),l=$('#list');l.textContent='';
+  if(!r.length)l.appendChild(el('p','Aucun dossier en attente.'));r.forEach(p=>l.appendChild(card(p)))}catch(e){msg(e.message)}}
+$('#li').onclick=async()=>{try{msg('Connexion…');T=null;const j=await api('/auth/v1/token?grant_type=password',{m:'POST',b:{email:$('#em').value.trim(),password:$('#pw').value}});T=j.access_token;try{sessionStorage.setItem('a',T)}catch(e){}msg('');load()}catch(e){msg(e.message)}};
+$('#rl').onclick=()=>{msg('');load()};$('#out').onclick=logout;
+if(T)load();
+</script></body></html>

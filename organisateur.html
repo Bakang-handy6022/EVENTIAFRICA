@@ -161,7 +161,24 @@ function events(){$('#main').innerHTML='<h1>Mes événements</h1><div class="gri
   if(e.status!=='cancelled')act(e.status==='draft'?'Publier':'Brouillon',async()=>{if(e.status==='draft'){if(!e.s.tickets.length)throw new Error("Ajoutez d'abord des billets.");if(new Date(e.event_date)<new Date())throw new Error('La date est passée.')}
    await api('/rest/v1/events?id=eq.'+e.id,{m:'PATCH',b:JSON.stringify({status:e.status==='draft'?'published':'draft'}),h:{Prefer:'return=minimal'}});await load();events()});
   const f=document.createElement('input');f.type='file';f.accept='image/*';f.className='hid';f.onchange=async()=>{try{const u=await upload(f.files[0]);await api('/rest/v1/events?id=eq.'+e.id,{m:'PATCH',b:JSON.stringify({image_url:u}),h:{Prefer:'return=minimal'}});await load();events()}catch(x){alert(x.message)}};
+  act('Modifier',()=>editEv(e),1);
   act('Photo',()=>f.click(),1);d.appendChild(f);$('#g').appendChild(d)})}
+// ---- modification ----
+function editEv(e){const d=new Date(e.event_date),loc=new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,16);
+ const inp=(id,l,v,t)=>'<label>'+l+'</label><input id="'+id+'" type="'+(t||'text')+'" value="'+esc(v)+'">';
+ $('#main').innerHTML='<h1>Modifier l\'événement</h1><div class="card" style="max-width:640px;margin-top:12px">'+inp('t','Nom *',e.title)+
+ '<label>Catégorie *</label><select id="c">'+CATS.map(c=>'<option value="'+c[0]+'"'+(c[0]===(e.category||'autre')?' selected':'')+'>'+c[1]+'</option>').join('')+'</select>'+
+ inp('d','Date et heure *',loc,'datetime-local')+inp('v','Ville *',e.city)+inp('p','Pays *',e.country)+inp('l','Lieu (salle, stade…)',e.venue)+
+ '<label>Description</label><textarea id="x" rows="3">'+esc(e.description)+'</textarea>'+
+ (sold(e)+res(e)?'<p style="color:var(--w)">Des billets sont déjà vendus ou réservés : prévenez les acheteurs si vous changez la date ou le lieu.</p>':'')+
+ '<p id="mg" style="min-height:18px"></p><button id="ok" style="width:100%">Enregistrer</button><button class="g" id="no" style="width:100%;margin-top:8px">Annuler</button></div>';
+ const mg=t=>{$('#mg').textContent=t;$('#mg').style.color='var(--er)'};
+ $('#no').onclick=events;
+ $('#ok').onclick=async()=>{const g=i=>$('#'+i).value.trim();if(!g('t')||!g('v')||!g('p')||!g('d'))return mg('Remplissez les champs marqués *.');
+  const b={title:g('t'),category:g('c'),city:g('v'),country:g('p'),venue:g('l')||null,description:g('x')||null};
+  if(g('d')!==loc)b.event_date=new Date(g('d')).toISOString();
+  $('#ok').disabled=true;try{const r=await api('/rest/v1/events?id=eq.'+e.id,{m:'PATCH',h:{Prefer:'return=representation'},b:JSON.stringify(b)});
+   if(!r.length)throw new Error('Modification refusée.');await load();events()}catch(x){mg(x.message);$('#ok').disabled=false}}}
 // ---- photo ----
 async function upload(file){if(!file)throw new Error('Aucune image.');if(file.size>12e6)throw new Error('Image trop lourde (12 Mo maximum).');
  const bmp=await createImageBitmap(file),r=Math.min(1,1280/bmp.width),cv=document.createElement('canvas');cv.width=Math.round(bmp.width*r);cv.height=Math.round(bmp.height*r);cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height);

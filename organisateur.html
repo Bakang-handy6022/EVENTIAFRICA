@@ -34,7 +34,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px;bord
 <label style="display:flex;gap:6px;align-items:center"><input id="sh" type="checkbox" style="width:auto">Afficher le mot de passe</label>
 <p id="am" style="min-height:18px"></p>
 <div id="cb" class="hid"><label>Code reçu par e-mail (6 chiffres)</label><input id="co" inputmode="numeric" maxlength="6"><button id="vc" style="width:100%;margin-top:8px">Valider le code</button><button id="rc" class="g" style="width:100%;margin-top:8px">Renvoyer le code</button></div>
-<button id="li" style="width:100%;margin-top:8px">Se connecter</button><p style="text-align:center"><a href="#inscription" class="m">Pas encore de compte ? S'inscrire</a></p>
+<button id="li" style="width:100%;margin-top:8px">Se connecter</button><button id="fp" class="g" style="width:100%;margin-top:8px">Mot de passe oublié ?</button><p style="text-align:center"><a href="#inscription" class="m">Pas encore de compte ? S'inscrire</a></p>
 <div id="wz" class="hid"></div>
 <p style="text-align:center"><a href="index.html" class="m">← Retour au site public</a></p></div></div>
 <div id="app" class="hid"><aside><div class="logo">EVENTIA<span>AFRICA</span></div><p class="m" id="who" style="word-break:break-all;font-size:12px"></p>
@@ -61,6 +61,25 @@ $('#co').oninput=()=>$('#co').value=$('#co').value.replace(/\D/g,'');
 $('#vc').onclick=async()=>{try{const j=await auth('verify',{type:'signup',email:$('#em').value.trim(),token:$('#co').value});save({t:j.access_token,uid:j.user.id,email:j.user.email});start()}catch(e){am(e.message)}};
 $('#rc').onclick=async()=>{try{await auth('resend',{type:'signup',email:$('#em').value.trim()});am('Nouveau code envoyé.',1)}catch(e){am(e.message)}};
 $('#out').onclick=()=>{save(null);location.reload()};
+// ---- mot de passe oublié ----
+function forgot(){const card=$('#auth .card'),wz=$('#wz');[...card.children].forEach(c=>c.classList.toggle('hid',c.id!=='wz'));
+ let email=$('#em').value.trim(),token=null;
+ const head='<div class="logo">EVENTIA<span>AFRICA</span></div><p class="m">Réinitialiser le mot de passe</p>',back='<button class="g" id="fb" style="width:100%;margin-top:8px">← Retour à la connexion</button>';
+ const msg=(t,ok)=>{const e=wz.querySelector('#fm');e.textContent=t;e.style.color=ok?'var(--ok)':'var(--er)'};
+ const view=h=>{wz.innerHTML=head+h+'<p id="fm" style="min-height:18px"></p>'+back;$('#fb').onclick=()=>location.reload()};
+ const run=(id,fn)=>$(id).onclick=async()=>{const b=$(id);b.disabled=true;try{await fn()}catch(e){msg(e.message)}b.disabled=false};
+ const s1=()=>{view('<label>Adresse e-mail</label><input id="fe" type="email"><button id="f1b" style="width:100%;margin-top:8px">Recevoir un code</button>');$('#fe').value=email;
+  run('#f1b',async()=>{email=$('#fe').value.trim();if(!/^\S+@\S+\.\S+$/.test(email))return msg('Adresse e-mail invalide.');await auth('recover',{email});s2()})};
+ const s2=()=>{view('<p>Si un compte existe pour <b>'+esc(email)+'</b>, un code vient d\'être envoyé. Regardez aussi les courriers indésirables.</p><label>Code à 6 chiffres</label><input id="fc" inputmode="numeric" maxlength="6"><button id="f2b" style="width:100%;margin-top:8px">Valider le code</button><button id="fr" class="g" style="width:100%;margin-top:8px">Renvoyer le code</button>');
+  $('#fc').oninput=()=>$('#fc').value=$('#fc').value.replace(/\D/g,'');
+  run('#f2b',async()=>{const j=await auth('verify',{type:'recovery',email,token:$('#fc').value});token=j.access_token;s3()});
+  run('#fr',async()=>{await auth('recover',{email});msg('Nouveau code envoyé.',1)})};
+ const s3=()=>{view('<label>Nouveau mot de passe</label><input id="fp1" type="password"><label>Confirmer</label><input id="fp2" type="password"><p class="m" style="font-size:12px">'+RULES.map(r=>r[0]).join(', ')+'.</p><button id="f3b" style="width:100%">Enregistrer</button>');
+  run('#f3b',async()=>{const p=$('#fp1').value;if(RULES.some(r=>!r[1](p)))return msg('Mot de passe trop faible.');if(p!==$('#fp2').value)return msg('Les deux mots de passe sont différents.');
+   const r=await fetch(U+'/auth/v1/user',{method:'PUT',headers:{apikey:K,Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({password:p})});const j=await r.json();if(!r.ok)throw new Error(j.msg||j.message||'Erreur');
+   save({t:token,uid:j.id,email:j.email});wz.classList.add('hid');start()})};
+ wz.classList.remove('hid');s1()}
+$('#fp').onclick=forgot;
 // ---- données ----
 async function load(){const [st,evs]=await Promise.all([api('/rest/v1/rpc/organizer_dashboard',{m:'POST',b:'{}'}),api('/rest/v1/events?select=*&organizer_id=eq.'+S.uid+'&order=event_date.desc')]);
  const m={};st.forEach(e=>m[e.id]=e);D.evs=evs.map(e=>({...e,s:m[e.id]||{tickets:[],orders:[],revenue:0}}))}

@@ -198,6 +198,9 @@ const SUPABASE_ANON_KEY = 'sb_publishable_HE6EMjUldgLze8EskJtQSA_GbroGbg9'; // c
     const btn = cp.querySelector('button[onclick="createTicket()"]');
     btn.disabled = true;
     try {
+      // Billets, nom ou e-mail modifiés : nouvelle réservation
+      const key = JSON.stringify([real.q, n, e]);
+      if (real.order && real.orderKey !== key) real.order = null;
       if (!real.order) {
         payMsg('Réservation des places…');
         const items = real.t.map((t, i) => ({ ticket_type_id: t.id, qty: real.q[i] })).filter((x) => x.qty > 0);
@@ -208,6 +211,7 @@ const SUPABASE_ANON_KEY = 'sb_publishable_HE6EMjUldgLze8EskJtQSA_GbroGbg9'; // c
         const j = await r.json();
         if (!r.ok) throw new Error(j.message || 'Réservation impossible.');
         real.order = j;
+        real.orderKey = key;
         items.forEach((x) => { const t = real.t.find((y) => y.id === x.ticket_type_id); if (t) t.remaining = Math.max(0, t.remaining - x.qty); });
       }
       payMsg('Envoi de la demande de paiement…');
@@ -276,7 +280,9 @@ const SUPABASE_ANON_KEY = 'sb_publishable_HE6EMjUldgLze8EskJtQSA_GbroGbg9'; // c
       fetch(SUPABASE_URL + '/rest/v1/rpc/get_sold', { method: 'POST', headers: HJ, body: '{}' })
     ]);
     if (!er.ok) throw new Error('Erreur ' + er.status);
-    const rows = await er.json();
+    // Masque les événements commencés depuis plus de 12 heures
+    const limite = Date.now() - 12 * 3600 * 1000;
+    const rows = (await er.json()).filter((ev) => !ev.event_date || new Date(ev.event_date).getTime() > limite);
     const tix = tr.ok ? await tr.json() : [];
     const sold = sr.ok ? await sr.json() : [];
     const soldMap = {};
